@@ -101,12 +101,13 @@
             <div class="flex items-center gap-5 shrink-0" id="ticker-values">
                 <span>طلای ۱۸ عیار: <strong class="text-white font-semibold" id="ticker-18k">۴,۶۸۵,۰۰۰</strong> تومان</span>
                 <span class="hidden sm:inline text-gold/40">|</span>
-                <span class="hidden sm:inline">طلای ۲۴ عیار: <strong class="text-white font-semibold" id="ticker-24k">۶,۲۴۶,۰۰۰</strong> تومان</span>
+                <span class="hidden sm:inline">سکه امامی: <strong class="text-white font-semibold" id="ticker-emami">۵۱,۸۰۰,۰۰۰</strong> تومان</span>
                 <span class="hidden md:inline text-gold/40">|</span>
-                <span class="hidden md:inline">سکه تمام امامی: <strong class="text-white font-semibold" id="ticker-coin">۵۱,۸۰۰,۰۰۰</strong> تومان</span>
+                <span class="hidden md:inline">سکه بهار قدیم: <strong class="text-white font-semibold" id="ticker-bahar">۴۷,۵۰۰,۰۰۰</strong> تومان</span>
             </div>
-            <span class="text-[10px] text-cream/60 hidden lg:inline">بروزرسانی: همین الان</span>
+            <span class="text-[10px] text-cream/60 hidden lg:inline" id="ticker-update-time">بروزرسانی: در حال دریافت...</span>
         </div>
+    </div>
     </div>
 
     <!-- هدر اصلی (دسکتاپ و موبایل) -->
@@ -245,41 +246,103 @@
                     </div>
                     <p class="text-xs text-ink/70 flex items-center gap-1.5">
                         <i data-lucide="clock" class="w-4 h-4 text-gold"></i>
-                        <span>قیمت محصولات بر اساس نرخ لحظه‌ای طلای ۱۸ عیار محاسبه می‌شود.</span>
+                        <span id="rates-last-update">قیمت محصولات بر اساس نرخ لحظه‌ای طلای ۱۸ عیار محاسبه می‌شود.</span>
                     </p>
                 </div>
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
+                <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5">
                     <div class="bg-cream p-4 md:p-5 rounded-2xl border border-gold/25">
                         <div class="flex items-center justify-between mb-3">
                             <span class="text-xs font-medium text-ink/70">هر گرم طلای ۱۸ عیار</span>
                             <i data-lucide="trending-up" class="w-4 h-4 text-emerald-700"></i>
                         </div>
-                        <p class="text-lg md:text-xl font-bold text-royal">۴,۶۸۵,۰۰۰ <span class="text-xs font-normal text-ink/60">تومان</span></p>
-                        <span class="inline-block mt-2 text-[11px] px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-md">+۰.۸٪ امروز</span>
+                        <p class="text-lg md:text-xl font-bold text-royal"><span id="rate-18k">۴,۶۸۵,۰۰۰</span> <span class="text-xs font-normal text-ink/60">تومان</span></p>
+                        <span id="change-18k" class="inline-block mt-2 text-[11px] px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-md">زنده</span>
                     </div>
                     <div class="bg-cream p-4 md:p-5 rounded-2xl border border-gold/25">
                         <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-medium text-ink/70">هر گرم طلای ۲۴ عیار</span>
-                            <i data-lucide="trending-up" class="w-4 h-4 text-emerald-700"></i>
+                            <span class="text-xs font-medium text-ink/70">سکه تمام بهار جدید (امامی)</span>
+                            <i data-lucide="coins" class="w-4 h-4 text-gold-dark"></i>
                         </div>
-                        <p class="text-lg md:text-xl font-bold text-royal">۶,۲۴۶,۰۰۰ <span class="text-xs font-normal text-ink/60">تومان</span></p>
-                        <span class="inline-block mt-2 text-[11px] px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-md">+۰.۷٪ امروز</span>
+                        <p class="text-lg md:text-xl font-bold text-royal"><span id="rate-emami">۵۱,۸۰۰,۰۰۰</span> <span class="text-xs font-normal text-ink/60">تومان</span></p>
+                        <span id="change-emami" class="inline-block mt-2 text-[11px] px-2 py-0.5 bg-gold/15 text-gold-dark rounded-md">زنده</span>
                     </div>
                     <div class="bg-cream p-4 md:p-5 rounded-2xl border border-gold/25">
                         <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-medium text-ink/70">سکه تمام بهار (امامی)</span>
-                            <i data-lucide="minus" class="w-4 h-4 text-gold-dark"></i>
+                            <span class="text-xs font-medium text-ink/70">سکه تمام بهار قدیم</span>
+                            <i data-lucide="coins" class="w-4 h-4 text-gold-dark"></i>
                         </div>
-                        <p class="text-lg md:text-xl font-bold text-royal">۵۱,۸۰۰,۰۰۰ <span class="text-xs font-normal text-ink/60">تومان</span></p>
-                        <span class="inline-block mt-2 text-[11px] px-2 py-0.5 bg-gold/15 text-gold-dark rounded-md">ثابت</span>
+                        <p class="text-lg md:text-xl font-bold text-royal"><span id="rate-bahar">۴۷,۵۰۰,۰۰۰</span> <span class="text-xs font-normal text-ink/60">تومان</span></p>
+                        <span id="change-bahar" class="inline-block mt-2 text-[11px] px-2 py-0.5 bg-gold/15 text-gold-dark rounded-md">زنده</span>
                     </div>
                     <div class="bg-cream p-4 md:p-5 rounded-2xl border border-gold/25">
                         <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-medium text-ink/70">انس جهانی طلا</span>
-                            <i data-lucide="globe" class="w-4 h-4 text-royal"></i>
+                            <span class="text-xs font-medium text-ink/70">نیم سکه</span>
+                            <i data-lucide="circle-dollar-sign" class="w-4 h-4 text-royal"></i>
                         </div>
-                        <p class="text-lg md:text-xl font-bold text-royal">۲,۶۸۴ <span class="text-xs font-normal text-ink/60">دلار</span></p>
-                        <span class="inline-block mt-2 text-[11px] px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-md">+۰.۴٪ امروز</span>
+                        <p class="text-lg md:text-xl font-bold text-royal"><span id="rate-nim">۲۷,۴۰۰,۰۰۰</span> <span class="text-xs font-normal text-ink/60">تومان</span></p>
+                        <span id="change-nim" class="inline-block mt-2 text-[11px] px-2 py-0.5 bg-gold/15 text-gold-dark rounded-md">زنده</span>
+                    </div>
+                    <div class="bg-cream p-4 md:p-5 rounded-2xl border border-gold/25">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-medium text-ink/70">ربع سکه</span>
+                            <i data-lucide="circle-dollar-sign" class="w-4 h-4 text-royal"></i>
+                        </div>
+                        <p class="text-lg md:text-xl font-bold text-royal"><span id="rate-rob">۱۷,۲۰۰,۰۰۰</span> <span class="text-xs font-normal text-ink/60">تومان</span></p>
+                        <span id="change-rob" class="inline-block mt-2 text-[11px] px-2 py-0.5 bg-gold/15 text-gold-dark rounded-md">زنده</span>
+                    </div>
+                    <div class="bg-cream p-4 md:p-5 rounded-2xl border border-gold/25">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-medium text-ink/70">سکه گرمی</span>
+                            <i data-lucide="gem" class="w-4 h-4 text-royal"></i>
+                        </div>
+                        <p class="text-lg md:text-xl font-bold text-royal"><span id="rate-gerami">۸,۳۰۰,۰۰۰</span> <span class="text-xs font-normal text-ink/60">تومان</span></p>
+                        <span id="change-gerami" class="inline-block mt-2 text-[11px] px-2 py-0.5 bg-gold/15 text-gold-dark rounded-md">زنده</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش ماشین حساب خرید و فروش طلای آب‌شده -->
+        <section id="gold-calculator-section" class="py-10 md:py-16 max-w-7xl mx-auto px-4 md:px-6">
+            <div class="bg-royal text-cream-light p-6 lg:p-10 rounded-3xl shadow-2xl relative overflow-hidden border border-gold/30">
+                <div class="absolute top-0 left-0 w-64 h-64 bg-gold/10 blur-[100px] rounded-full pointer-events-none"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="bg-gold w-2 h-8 rounded-full"></span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-bold">حساب خرید و فروش طلای آب‌شده</h3>
+                            <p class="text-xs text-cream/70 mt-0.5">محاسبه دقیق وزن و ارزش معامله بر اساس نرخ لحظه‌ای</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="space-y-2">
+                                    <label class="text-xs text-cream/80 font-medium block">قیمت روز طلا (تومان/گرم)</label>
+                                    <input type="text" id="trade-gold-price" oninput="formatTradeNumberInput(this); calcTradeGold()" placeholder="مثلاً ۴.۶۸۵.۰۰۰" class="w-full bg-white/10 border border-gold/30 p-3.5 rounded-xl text-center font-bold text-white focus:ring-2 ring-gold outline-none">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-xs text-cream/80 font-medium block">درصد سود گالری (%)</label>
+                                    <input type="number" id="trade-profit-percent" value="1.5" step="0.01" min="0" oninput="calcTradeGold()" class="w-full bg-white/10 border border-gold/30 p-3.5 rounded-xl text-center font-bold text-white focus:ring-2 ring-gold outline-none">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="space-y-2">
+                                    <label class="text-xs text-cream/80 font-medium block">مبلغ مورد نظر (تومان)</label>
+                                    <input type="text" id="trade-amount" oninput="formatTradeNumberInput(this); calcTradeGold()" placeholder="مبلغ مورد نظر" class="w-full bg-white/10 border border-gold/30 p-3.5 rounded-xl text-center font-bold text-white focus:ring-2 ring-gold outline-none">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-xs text-cream/80 font-medium block">وزن مورد نظر (گرم)</label>
+                                    <input type="number" id="trade-weight" step="0.001" oninput="calcTradeGold()" placeholder="0.000" class="w-full bg-white/10 border border-gold/30 p-3.5 rounded-xl text-center font-bold text-white focus:ring-2 ring-gold outline-none">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-royal-dark/60 p-6 rounded-2xl border border-gold/25 flex flex-col justify-center text-center">
+                            <p class="text-cream/70 text-xs font-medium mb-1">وزن قابل معامله (گرم)</p>
+                            <h4 id="trade-res-weight" class="text-3xl font-bold text-gold mb-5">۰٫۰۰۰</h4>
+                            <p class="text-cream/70 text-xs font-medium mb-1">ارزش کل با سود گالری</p>
+                            <h4 id="trade-res-total" class="text-2xl font-bold text-white">۰ <span class="text-xs font-normal text-cream/60">تومان</span></h4>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -662,163 +725,182 @@
         // خواندن تنظیمات ذخیره شده از پنل مدیریت (در صورت وجود)
         const savedData = JSON.parse(localStorage.getItem('tg_admin_data') || 'null');
 
-        // قیمت پایه هر گرم طلای ۱۸ عیار (به تومان) — قابل ویرایش از پنل مدیریت
-        const GOLD_PRICE_18K = savedData?.goldPrice18k || 4685000;
-        const GOLD_PRICE_24K = savedData?.goldPrice24k || 6246000;
-        const COIN_PRICE = savedData?.coinPrice || 51800000;
+        // کلید API و نرخ‌های پایه (به تومان) — به‌صورت خودکار از API به‌روزرسانی می‌شوند
+        const GOLD_API_KEY = "FreeE4uMPdiKOdaCSkCF5AsR7Qw1kh4w";
+        const GOLD_API_URL = `https://BrsApi.ir/Api/Market/Gold_Currency.php?key=${GOLD_API_KEY}`;
 
+        let GOLD_PRICE_18K = savedData?.goldPrice18k || 4685000;
+        let GOLD_PRICE_24K = savedData?.goldPrice24k || 6246000;
+        let COIN_EMAMI = savedData?.coinPrice || 51800000;
+        let COIN_BAHAR = 47500000;
+        let COIN_NIM = 27400000;
+        let COIN_ROB = 17200000;
+        let COIN_GERAMI = 8300000;
+
+        // دسته‌بندی‌های فروشگاه
         const categories = [
             { id: 'گردنبند', name: 'گردنبند', img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=400&q=80' },
             { id: 'دستبند', name: 'دستبند', img: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80' },
             { id: 'انگشتر', name: 'انگشتر', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=400&q=80' },
             { id: 'گوشواره', name: 'گوشواره', img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=400&q=80' },
             { id: 'نیم‌ست', name: 'نیم‌ست', img: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=400&q=80' },
-            { id: 'سرمایه‌گذاری', name: 'طلاهای سرمایه‌گذاری', img: 'https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=400&q=80' }
+            { id: 'سرمایه‌گذاری', name: 'سرمایه‌گذاری', img: 'https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=400&q=80' }
         ];
 
+        // لیست محصولات (در صورت ذخیره در پنل مدیریت از آن خوانده می‌شود)
         const defaultProducts = [
-            {
-                id: 1,
-                code: 'GH-101',
-                name: 'گردنبند مینیمال برگ زیتون',
-                category: 'گردنبند',
-                weight: 4.85,
-                karat: '۱۸ عیار (۷۵۰)',
-                wagePercent: 18,
-                inStock: true,
-                isNew: true,
-                isBestseller: true,
-                images: [
-                    'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80'
-                ],
-                desc: 'طراحی ظریف و الهام‌گرفته از شاخه زیتون با پرداخت براق و قفل ایمن. مناسب برای استفاده روزمره و استایل‌های رسمی.'
-            },
-            {
-                id: 2,
-                code: 'GH-102',
-                name: 'دستبند زنجیری کارتیه ظریف',
-                category: 'دستبند',
-                weight: 7.40,
-                karat: '۱۸ عیار (۷۵۰)',
-                wagePercent: 15,
-                inStock: true,
-                isNew: false,
-                isBestseller: true,
-                images: [
-                    'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80'
-                ],
-                desc: 'دستبند کلاسیک با حلقه‌های تراش‌خورده و استحکام بالا. جلوه‌ای ماندگار و بی‌زمان روی مچ دست.'
-            },
-            {
-                id: 3,
-                code: 'GH-103',
-                name: 'انگشتر سولیتیر زمردی',
-                category: 'انگشتر',
-                weight: 3.60,
-                karat: '۱۸ عیار (۷۵۰)',
-                wagePercent: 20,
-                inStock: true,
-                isNew: true,
-                isBestseller: false,
-                images: [
-                    'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
-                ],
-                desc: 'انگشتر خاص طلای قصه با نگین اتمی سبز درباری با کیفیت بالا. طراحی مدرن و ظریف.'
-            },
-            {
-                id: 4,
-                code: 'GH-104',
-                name: 'گوشواره حلقه‌ای تراش ایتالیایی',
-                category: 'گوشواره',
-                weight: 3.15,
-                karat: '۱۸ عیار (۷۵۰)',
-                wagePercent: 16,
-                inStock: true,
-                isNew: true,
-                isBestseller: true,
-                images: [
-                    'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80'
-                ],
-                desc: 'گوشواره سبک و راحت با درخشش بی‌نظیر در زوایای مختلف نور.'
-            },
-            {
-                id: 5,
-                code: 'GH-105',
-                name: 'نیم‌ست مروارید پرورشی قصه',
-                category: 'نیم‌ست',
-                weight: 9.80,
-                karat: '۱۸ عیار (۷۵۰)',
-                wagePercent: 19,
-                inStock: true,
-                isNew: false,
-                isBestseller: true,
-                images: [
-                    'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80'
-                ],
-                desc: 'شامل گردنبند و گوشواره ست با مرواریدهای طبیعی و اتصالات طلای ۱۸ عیار.'
-            },
-            {
-                id: 6,
-                code: 'GH-106',
-                name: 'شمش طلای گرمی سرمایه‌گذاری (۵ گرمی)',
-                category: 'سرمایه‌گذاری',
-                weight: 5.00,
-                karat: '۲۴ عیار (۹۹۵)',
-                wagePercent: 3,
-                inStock: true,
-                isNew: false,
-                isBestseller: true,
-                images: [
-                    'https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=800&q=80'
-                ],
-                desc: 'شمش استاندارد بانکی با بسته‌بندی وکیوم هولوگرام‌دار و کمترین اجرت ممکن، مناسب سرمایه‌گذاری امن.'
-            },
-            {
-                id: 7,
-                code: 'GH-107',
-                name: 'انگشتر رینگ مینیمال مات',
-                category: 'انگشتر',
-                weight: 2.90,
-                karat: '۱۸ عیار (۷۵۰)',
-                wagePercent: 14,
-                inStock: false,
-                isNew: true,
-                isBestseller: false,
-                images: [
-                    'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
-                ],
-                desc: 'انگشتر ساده با بافت ساتن مات و لبه‌های صیقلی. امکان سفارش ساخت در سایز دلخواه.'
-            },
-            {
-                id: 8,
-                code: 'GH-108',
-                name: 'گردنبند پلاک اشک طلا',
-                category: 'گردنبند',
-                weight: 3.45,
-                karat: '۱۸ عیار (۷۵۰)',
-                wagePercent: 17,
-                inStock: true,
-                isNew: true,
-                isBestseller: false,
-                images: [
-                    'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'
-                ],
-                desc: 'طراحی ظریف و مدرن با الهام از قطره اشک، هدیه‌ای به‌یادماندنی و شیک.'
-            }
+            { id: 1, code: 'GH-101', name: 'گردنبند مینیمال برگ زیتون', category: 'گردنبند', weight: 4.85, karat: '۱۸ عیار (۷۵۰)', wagePercent: 18, inStock: true, isNew: true, isBestseller: true, images: ['https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80', 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80'], desc: 'طراحی ظریف و الهام‌گرفته از شاخه زیتون با پرداخت براق و قفل ایمن. مناسب برای استفاده روزمره و استایل‌های رسمی.' },
+            { id: 2, code: 'GH-102', name: 'دستبند زنجیری کارتیه ظریف', category: 'دستبند', weight: 7.40, karat: '۱۸ عیار (۷۵۰)', wagePercent: 15, inStock: true, isNew: false, isBestseller: true, images: ['https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80'], desc: 'دستبند کلاسیک با حلقه‌های تراش‌خورده و استحکام بالا. جلوه‌ای ماندگار و بی‌زمان روی مچ دست.' },
+            { id: 3, code: 'GH-103', name: 'انگشتر سولیتیر زمردی', category: 'انگشتر', weight: 3.60, karat: '۱۸ عیار (۷۵۰)', wagePercent: 20, inStock: true, isNew: true, isBestseller: false, images: ['https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'], desc: 'انگشتر خاص طلای قصه با نگین اتمی سبز درباری با کیفیت بالا. طراحی مدرن و ظریف.' },
+            { id: 4, code: 'GH-104', name: 'گوشواره حلقه‌ای تراش ایتالیایی', category: 'گوشواره', weight: 3.15, karat: '۱۸ عیار (۷۵۰)', wagePercent: 16, inStock: true, isNew: true, isBestseller: true, images: ['https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80'], desc: 'گوشواره سبک و راحت با درخشش بی‌نظیر در زوایای مختلف نور.' },
+            { id: 5, code: 'GH-105', name: 'نیم‌ست مروارید پرورشی قصه', category: 'نیم‌ست', weight: 9.80, karat: '۱۸ عیار (۷۵۰)', wagePercent: 19, inStock: true, isNew: false, isBestseller: true, images: ['https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80'], desc: 'شامل گردنبند و گوشواره ست با مرواریدهای طبیعی و اتصالات طلای ۱۸ عیار.' },
+            { id: 6, code: 'GH-106', name: 'شمش طلای گرمی سرمایه‌گذاری (۵ گرمی)', category: 'سرمایه‌گذاری', weight: 5.00, karat: '۲۴ عیار (۹۹۵)', wagePercent: 3, inStock: true, isNew: false, isBestseller: true, images: ['https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=800&q=80'], desc: 'شمش استاندارد بانکی با بسته‌بندی وکیوم هولوگرام‌دار و کمترین اجرت ممکن، مناسب سرمایه‌گذاری امن.' },
+            { id: 7, code: 'GH-107', name: 'انگشتر رینگ مینیمال مات', category: 'انگشتر', weight: 2.90, karat: '۱۸ عیار (۷۵۰)', wagePercent: 14, inStock: false, isNew: true, isBestseller: false, images: ['https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'], desc: 'انگشتر ساده با بافت ساتن مات و لبه‌های صیقلی. امکان سفارش ساخت در سایز دلخواه.' },
+            { id: 8, code: 'GH-108', name: 'گردنبند پلاک اشک طلا', category: 'گردنبند', weight: 3.45, karat: '۱۸ عیار (۷۵۰)', wagePercent: 17, inStock: true, isNew: true, isBestseller: false, images: ['https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'], desc: 'طراحی ظریف و مدرن با الهام از قطره اشک، هدیه‌ای به‌یادماندنی و شیک.' }
         ];
 
-        const products = savedData?.products?.length ? savedData.products : defaultProducts;
+        const products = (savedData && Array.isArray(savedData.products) && savedData.products.length > 0)
+            ? savedData.products
+            : defaultProducts;
 
-        // محاسبه قیمت نهایی محصول بر اساس وزن، نرخ روز و اجرت
+        // فرمول محاسبه قیمت نهایی محصول (دقیقاً مطابق کد ارسالی شما)
         function calcPrice(product) {
-            const base = product.weight * (product.category === 'سرمایه‌گذاری' ? GOLD_PRICE_24K : GOLD_PRICE_18K);
-            const total = base * (1 + product.wagePercent / 100);
+            const unitPrice = product.category === 'سرمایه‌گذاری' ? GOLD_PRICE_24K : GOLD_PRICE_18K;
+            const raw = unitPrice * product.weight;
+            const wage = raw * (product.wagePercent / 100);
+            const profitPercent = product.category === 'سرمایه‌گذاری' ? 0 : 7; // سود فروشنده ۷٪
+            const profitAmount = (raw + wage) * (profitPercent / 100);
+            const taxPercent = product.category === 'سرمایه‌گذاری' ? 0 : 2; // مالیات ۲٪
+            const tax = (raw + wage + profitAmount) * (taxPercent / 100);
+            const total = raw + wage + profitAmount + tax;
             return Math.round(total / 10000) * 10000;
         }
 
         function formatPrice(num) {
-            return num.toLocaleString('fa-IR');
+            return Math.round(num).toLocaleString('fa-IR');
+        }
+
+        function toPersianDigits(str) {
+            const persian = { '0': '۰', '1': '۱', '2': '۲', '3': '۳', '4': '۴', '5': '۵', '6': '۶', '7': '۷', '8': '۸', '9': '۹' };
+            return str.toString().replace(/[0-9]/g, w => persian[w]);
+        }
+
+        function parsePersianNumber(str) {
+            if (!str) return 0;
+            let cleaned = str.toString()
+                .replace(/[^۰-۹0-9]/g, '')
+                .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+            return parseFloat(cleaned) || 0;
+        }
+
+        function formatTradeNumberInput(input) {
+            let val = input.value.replace(/[^۰-۹0-9]/g, '');
+            if (val) {
+                const num = parsePersianNumber(val);
+                input.value = toPersianDigits(num.toLocaleString('en-US').replace(/,/g, '.'));
+            }
+        }
+
+        // محاسبه‌گر خرید و فروش طلای آب‌شده (دقیقاً مطابق کد ارسالی شما)
+        function calcTradeGold() {
+            const pricePerGram = parsePersianNumber(document.getElementById('trade-gold-price').value);
+            const profitPercent = parseFloat(document.getElementById('trade-profit-percent').value) || 0;
+            const desiredAmount = parsePersianNumber(document.getElementById('trade-amount').value);
+            const desiredWeight = parseFloat(document.getElementById('trade-weight').value) || 0;
+
+        // دریافت خودکار قیمت طلا و انواع سکه از API (با پشتیبانی از CORS Proxy)
+        async function fetchLiveGoldPrices() {
+            const setStatus = (text) => {
+                const el = document.getElementById('ticker-update-time');
+                if (el) el.innerText = text;
+            };
+
+            const tryFetch = async (url) => {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return await res.json();
+            };
+
+            try {
+                let data;
+                try {
+                    data = await tryFetch(GOLD_API_URL);
+                } catch (e) {
+                    // اگر به دلیل CORS بلاک شد، تلاش با پروکسی
+                    const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(GOLD_API_URL)}`;
+                    data = await tryFetch(proxyUrl);
+                }
+
+                // بررسی ساختار پاسخ API
+                const goldList = Array.isArray(data) ? data : (data.gold || data.data || []);
+                if (!goldList.length) throw new Error('لیست قیمت‌ها در پاسخ API خالی است.');
+
+                const findPrice = (symbol) => {
+                    const item = goldList.find(g => g.symbol === symbol);
+                    if (!item || !item.price) return null;
+                    return Number(String(item.price).replace(/,/g, ''));
+                };
+
+                const p18k = findPrice('IR_GOLD_18K');
+                const p24k = findPrice('IR_GOLD_24K');
+                const pEmami = findPrice('IR_COIN_EMAMI');
+                const pBahar = findPrice('IR_COIN_BAHAR');
+                const pNim = findPrice('IR_COIN_HALF');
+                const pRob = findPrice('IR_COIN_QUARTER');
+                const pGerami = findPrice('IR_COIN_1G');
+
+                if (p18k) GOLD_PRICE_18K = p18k;
+                if (p24k) GOLD_PRICE_24K = p24k;
+                if (pEmami) COIN_EMAMI = pEmami;
+                if (pBahar) COIN_BAHAR = pBahar;
+                if (pNim) COIN_NIM = pNim;
+                if (pRob) COIN_ROB = pRob;
+                if (pGerami) COIN_GERAMI = pGerami;
+
+                updatePriceUI(true);
+            } catch (err) {
+                console.warn('خطا در دریافت لحظه‌ای قیمت:', err);
+                setStatus('خطا در اتصال به API (نمایش نرخ ذخیره شده)');
+                updatePriceUI(false);
+            }
+        }
+
+        function updatePriceUI(isLive) {
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = formatPrice(val);
+            };
+
+            setText('ticker-18k', GOLD_PRICE_18K);
+            setText('ticker-emami', COIN_EMAMI);
+            setText('ticker-bahar', COIN_BAHAR);
+
+            setText('rate-18k', GOLD_PRICE_18K);
+            setText('rate-emami', COIN_EMAMI);
+            setText('rate-bahar', COIN_BAHAR);
+            setText('rate-nim', COIN_NIM);
+            setText('rate-rob', COIN_ROB);
+            setText('rate-gerami', COIN_GERAMI);
+
+            const tradeInput = document.getElementById('trade-gold-price');
+            if (tradeInput && !tradeInput.value) {
+                tradeInput.value = toPersianDigits(GOLD_PRICE_18K.toLocaleString('en-US').replace(/,/g, '.'));
+                calcTradeGold();
+            }
+
+            if (isLive) {
+                const nowTime = new Intl.DateTimeFormat('fa-IR', { hour: '2-digit', minute: '2-digit' }).format(new Date());
+                const tickerTime = document.getElementById('ticker-update-time');
+                if (tickerTime) tickerTime.innerText = `بروزرسانی: ${nowTime}`;
+                const ratesUpdate = document.getElementById('rates-last-update');
+                if (ratesUpdate) ratesUpdate.innerText = `آخرین به‌روزرسانی خودکار: ساعت ${nowTime} — قیمت محصولات بر اساس نرخ لحظه‌ای محاسبه می‌شود.`;
+            }
+
+            // به‌روزرسانی خودکار قیمت تمام محصولات نمایش‌داده‌شده
+            renderHomeProducts('all');
+            if (!document.getElementById('page-products').classList.contains('hidden')) {
+                applyFilters();
+            }
         }
 
         // وضعیت برنامه
@@ -828,10 +910,10 @@
 
         // ======================== رندر اولیه ========================
         document.addEventListener('DOMContentLoaded', () => {
-            // بروزرسانی نوار قیمت طلا از تنظیمات پنل مدیریت
-            if (document.getElementById('ticker-18k')) document.getElementById('ticker-18k').innerText = formatPrice(GOLD_PRICE_18K);
-            if (document.getElementById('ticker-24k')) document.getElementById('ticker-24k').innerText = formatPrice(GOLD_PRICE_24K);
-            if (document.getElementById('ticker-coin')) document.getElementById('ticker-coin').innerText = formatPrice(COIN_PRICE);
+            updatePriceUI(false);
+            fetchLiveGoldPrices();
+            // به‌روزرسانی خودکار هر ۶۰ ثانیه
+            setInterval(fetchLiveGoldPrices, 60000);
 
             lucide.createIcons();
             renderHomeCategories();
