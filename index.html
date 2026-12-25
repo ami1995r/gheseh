@@ -659,8 +659,13 @@
 
     <script>
         // ======================== داده‌های پایه و مدیریت محصولات ========================
-        // قیمت پایه هر گرم طلای ۱۸ عیار (به تومان) — قابل ویرایش از یک نقطه برای آینده
-        const GOLD_PRICE_18K = 4685000;
+        // خواندن تنظیمات ذخیره شده از پنل مدیریت (در صورت وجود)
+        const savedData = JSON.parse(localStorage.getItem('tg_admin_data') || 'null');
+
+        // قیمت پایه هر گرم طلای ۱۸ عیار (به تومان) — قابل ویرایش از پنل مدیریت
+        const GOLD_PRICE_18K = savedData?.goldPrice18k || 4685000;
+        const GOLD_PRICE_24K = savedData?.goldPrice24k || 6246000;
+        const COIN_PRICE = savedData?.coinPrice || 51800000;
 
         const categories = [
             { id: 'گردنبند', name: 'گردنبند', img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=400&q=80' },
@@ -671,7 +676,7 @@
             { id: 'سرمایه‌گذاری', name: 'طلاهای سرمایه‌گذاری', img: 'https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=400&q=80' }
         ];
 
-        const products = [
+        const defaultProducts = [
             {
                 id: 1,
                 code: 'GH-101',
@@ -803,9 +808,11 @@
             }
         ];
 
+        const products = savedData?.products?.length ? savedData.products : defaultProducts;
+
         // محاسبه قیمت نهایی محصول بر اساس وزن، نرخ روز و اجرت
         function calcPrice(product) {
-            const base = product.weight * (product.category === 'سرمایه‌گذاری' ? 6246000 : GOLD_PRICE_18K);
+            const base = product.weight * (product.category === 'سرمایه‌گذاری' ? GOLD_PRICE_24K : GOLD_PRICE_18K);
             const total = base * (1 + product.wagePercent / 100);
             return Math.round(total / 10000) * 10000;
         }
@@ -821,6 +828,11 @@
 
         // ======================== رندر اولیه ========================
         document.addEventListener('DOMContentLoaded', () => {
+            // بروزرسانی نوار قیمت طلا از تنظیمات پنل مدیریت
+            if (document.getElementById('ticker-18k')) document.getElementById('ticker-18k').innerText = formatPrice(GOLD_PRICE_18K);
+            if (document.getElementById('ticker-24k')) document.getElementById('ticker-24k').innerText = formatPrice(GOLD_PRICE_24K);
+            if (document.getElementById('ticker-coin')) document.getElementById('ticker-coin').innerText = formatPrice(COIN_PRICE);
+
             lucide.createIcons();
             renderHomeCategories();
             renderHomeProducts('all');
