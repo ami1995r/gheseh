@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت | گالری طلای قصه</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royal: { DEFAULT: '#123D32', light: '#1D5142', dark: '#0A241D' },
+                        cream: { DEFAULT: '#F5F0E6', light: '#FBF9F4', dark: '#E9E1D2' },
+                        gold: { DEFAULT: '#B89A62', light: '#D4BE92', dark: '#967B48' },
+                        ink: '#252820'
+                    },
+                    fontFamily: { sans: ['Vazirmatn', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { background-color: #F5F0E6; color: #252820; font-family: 'Vazirmatn', sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen antialiased">
+
+    <!-- ======================== صفحه ورود (Login) ======================== -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-royal">
+        <div class="w-full max-w-md bg-cream-light rounded-3xl p-8 shadow-2xl border border-gold/30 space-y-6">
+            <div class="text-center space-y-3">
+                <img src="https://s6.uupload.ir/files/23423432_gi5sn.png" alt="لوگوی گالری طلای قصه" class="h-10 mx-auto object-contain">
+                <h1 class="text-xl font-bold text-royal">ورود به پنل مدیریت</h1>
+                <p class="text-xs text-ink/60">برای مدیریت محصولات، قیمت روز طلا و تصاویر وارد شوید</p>
+            </div>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-ink mb-1.5">نام کاربری</label>
+                    <input type="text" id="login-user" required placeholder="admin" class="w-full px-4 py-3 rounded-xl border border-gold/30 bg-cream text-sm focus:outline-none focus:border-royal">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-ink mb-1.5">رمز عبور</label>
+                    <input type="password" id="login-pass" required placeholder="•••••" class="w-full px-4 py-3 rounded-xl border border-gold/30 bg-cream text-sm focus:outline-none focus:border-royal">
+                </div>
+                <p id="login-error" class="hidden text-xs text-red-600 font-medium">نام کاربری یا رمز عبور اشتباه است.</p>
+                <button type="submit" class="w-full py-3.5 bg-royal text-cream-light font-semibold rounded-xl hover:bg-royal-light transition">
+                    ورود به داشبورد
+                </button>
+            </form>
+            <div class="text-center pt-2">
+                <a href="index.html" class="text-xs text-gold-dark hover:underline">← بازگشت به فروشگاه</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== داشبورد مدیریت ======================== -->
+    <div id="admin-dashboard" class="hidden min-h-screen flex flex-col">
+        <!-- هدر بالا -->
+        <header class="bg-royal-dark text-cream-light border-b border-gold/25 sticky top-0 z-30">
+            <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <img src="https://s6.uupload.ir/files/23423432_gi5sn.png" alt="لوگو" class="h-6 object-contain">
+                    <span class="text-sm font-bold text-gold hidden sm:inline">| پنل مدیریت گالری</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="index.html" target="_blank" class="px-3.5 py-2 bg-royal-light text-cream-light text-xs rounded-xl hover:bg-gold hover:text-royal-dark transition flex items-center gap-1.5">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        <span>مشاهده سایت</span>
+                    </a>
+                    <button onclick="logout()" class="px-3.5 py-2 border border-gold/40 text-gold text-xs rounded-xl hover:bg-red-900/40 hover:text-white transition">
+                        خروج
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl w-full mx-auto px-4 md:px-6 py-8 space-y-8 flex-1">
+            <!-- نوار آمار و دکمه ذخیره نهایی -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-cream-light p-5 rounded-2xl border border-gold/25 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-ink/60">تعداد کل محصولات</p>
+                        <strong id="stat-products" class="text-2xl font-bold text-royal mt-1 block">0</strong>
+                    </div>
+                    <i data-lucide="gem" class="w-8 h-8 text-gold"></i>
+                </div>
+                <div class="bg-cream-light p-5 rounded-2xl border border-gold/25 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-ink/60">نرخ طلای ۱۸ عیار</p>
+                        <strong id="stat-18k" class="text-xl font-bold text-royal mt-1 block">۴,۶۸۵,۰۰۰ ت</strong>
+                    </div>
+                    <i data-lucide="trending-up" class="w-8 h-8 text-emerald-700"></i>
+                </div>
+                <div class="bg-royal text-cream-light p-5 rounded-2xl flex items-center justify-between gap-3">
+                    <div>
+                        <p class="text-xs text-cream/75">پشتیبان‌گیری گیت‌هاب</p>
+                        <p class="text-[11px] text-gold-light mt-1">خروجی یا بازیابی فایل JSON</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="exportData()" class="px-3 py-2 bg-gold text-royal-dark text-xs font-bold rounded-xl hover:bg-gold-light transition">دانلود</button>
+                        <label class="px-3 py-2 border border-gold/50 text-cream-light text-xs rounded-xl cursor-pointer hover:bg-royal-light transition">
+                            آپلود
+                            <input type="file" accept=".json" onchange="importData(event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بخش ۱: مدیریت قیمت روز طلا -->
+            <section class="bg-cream-light p-6 rounded-2xl border border-gold/25 space-y-4">
+                <h2 class="text-lg font-bold text-royal flex items-center gap-2">
+                    <i data-lucide="coins" class="w-5 h-5 text-gold-dark"></i>
+                    <span>مدیریت نرخ لحظه‌ای طلا و سکه</span>
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="text-xs font-medium text-ink block mb-1.5">طلای ۱۸ عیار (تومان)</label>
+                        <input type="number" id="input-18k" class="w-full px-4 py-2.5 rounded-xl border border-gold/30 bg-cream text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs font-medium text-ink block mb-1.5">طلای ۲۴ عیار (تومان)</label>
+                        <input type="number" id="input-24k" class="w-full px-4 py-2.5 rounded-xl border border-gold/30 bg-cream text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs font-medium text-ink block mb-1.5">سکه تمام امامی (تومان)</label>
+                        <input type="number" id="input-coin" class="w-full px-4 py-2.5 rounded-xl border border-gold/30 bg-cream text-sm">
+                    </div>
+                </div>
+                <button onclick="savePrices()" class="px-6 py-2.5 bg-royal text-cream-light text-sm font-medium rounded-xl hover:bg-royal-light transition">
+                    ذخیره و اعمال در فروشگاه
+                </button>
+            </section>
+
+            <!-- بخش ۲: مدیریت محصولات -->
+            <section class="bg-cream-light p-6 rounded-2xl border border-gold/25 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <h2 class="text-lg font-bold text-royal flex items-center gap-2">
+                        <i data-lucide="package" class="w-5 h-5 text-gold-dark"></i>
+                        <span>مدیریت محصولات و تصاویر</span>
+                    </h2>
+                    <button onclick="openProductModal()" class="px-5 py-2.5 bg-royal text-cream-light text-xs font-semibold rounded-xl hover:bg-royal-light transition flex items-center justify-center gap-2">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>افزودن محصول جدید</span>
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right text-sm min-w-[680px]">
+                        <thead>
+                            <tr class="border-b border-gold/20 text-xs text-ink/60">
+                                <th class="py-3 px-2">تصویر</th>
+                                <th class="py-3 px-2">نام و کد</th>
+                                <th class="py-3 px-2">دسته‌بندی</th>
+                                <th class="py-3 px-2">وزن / اجرت</th>
+                                <th class="py-3 px-2">وضعیت</th>
+                                <th class="py-3 px-2 text-left">عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-products-table" class="divide-y divide-gold/15"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- مودال افزودن / ویرایش محصول -->
+    <div id="product-modal" class="hidden fixed inset-0 bg-royal-dark/60 backdrop-blur-xs z-50 flex items-center justify-center p-4" onclick="closeProductModal()">
+        <div class="w-full max-w-lg bg-cream-light rounded-2xl p-6 max-h-[90vh] overflow-y-auto space-y-4 border border-gold/30" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between border-b border-gold/20 pb-3">
+                <h3 id="modal-title" class="font-bold text-royal">افزودن محصول</h3>
+                <button onclick="closeProductModal()" class="text-ink/60 hover:text-royal"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="saveProduct(event)" class="space-y-3 text-xs">
+                <input type="hidden" id="p-id">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-medium mb-1">نام محصول</label>
+                        <input type="text" id="p-name" required class="w-full px-3 py-2.5 rounded-xl border border-gold/30 bg-cream">
+                    </div>
+                    <div>
+                        <label class="block font-medium mb-1">کد محصول</label>
+                        <input type="text" id="p-code" required placeholder="GH-109" class="w-full px-3 py-2.5 rounded-xl border border-gold/30 bg-cream">
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block font-medium mb-1">دسته‌بندی</label>
+                        <select id="p-cat" class="w-full px-3 py-2.5 rounded-xl border border-gold/30 bg-cream">
+                            <option value="گردنبند">گردنبند</option>
+                            <option value="دستبند">دستبند</option>
+                            <option value="انگشتر">انگشتر</option>
+                            <option value="گوشواره">گوشواره</option>
+                            <option value="نیم‌ست">نیم‌ست</option>
+                            <option value="سرمایه‌گذاری">سرمایه‌گذاری</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-medium mb-1">وزن (گرم)</label>
+                        <input type="number" step="0.01" id="p-weight" required class="w-full px-3 py-2.5 rounded-xl border border-gold/30 bg-cream">
+                    </div>
+                    <div>
+                        <label class="block font-medium mb-1">اجرت (%)</label>
+                        <input type="number" id="p-wage" required class="w-full px-3 py-2.5 rounded-xl border border-gold/30 bg-cream">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-medium mb-1">آدرس تصویر محصول (لینک مستقیم)</label>
+                    <input type="url" id="p-img" required placeholder="https://..." class="w-full px-3 py-2.5 rounded-xl border border-gold/30 bg-cream" dir="ltr">
+                </div>
+                <div>
+                    <label class="block font-medium mb-1">توضیحات</label>
+                    <textarea id="p-desc" rows="3" class="w-full px-3 py-2.5 rounded-xl border border-gold/30 bg-cream"></textarea>
+                </div>
+                <div class="flex items-center gap-4 pt-1">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="p-stock" checked class="accent-royal"> موجود در گالری
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="p-new" class="accent-royal"> برچسب جدید
+                    </label>
+                </div>
+                <button type="submit" class="w-full py-3 bg-royal text-cream-light font-semibold rounded-xl hover:bg-royal-light transition mt-2">
+                    ذخیره محصول
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- اعلان Toast -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-royal-dark text-cream-light text-xs px-5 py-3 rounded-xl shadow-xl border border-gold/30 z-50"></div>
+
+    <script>
+        const defaultData = {
+            goldPrice18k: 4685000,
+            goldPrice24k: 6246000,
+            coinPrice: 51800000,
+            products: [
+                { id: 1, code: 'GH-101', name: 'گردنبند مینیمال برگ زیتون', category: 'گردنبند', weight: 4.85, karat: '۱۸ عیار (۷۵۰)', wagePercent: 18, inStock: true, isNew: true, isBestseller: true, images: ['https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'], desc: 'طراحی ظریف و الهام‌گرفته از شاخه زیتون با پرداخت براق و قفل ایمن.' },
+                { id: 2, code: 'GH-102', name: 'دستبند زنجیری کارتیه ظریف', category: 'دستبند', weight: 7.40, karat: '۱۸ عیار (۷۵۰)', wagePercent: 15, inStock: true, isNew: false, isBestseller: true, images: ['https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80'], desc: 'دستبند کلاسیک با حلقه‌های تراش‌خورده و استحکام بالا.' }
+            ]
+        };
+
+        let storeData = JSON.parse(localStorage.getItem('tg_admin_data') || 'null') || defaultData;
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-user').value.trim();
+            const p = document.getElementById('login-pass').value.trim();
+            if (u === 'admin' && p === 'admin') {
+                sessionStorage.setItem('tg_auth', '1');
+                initDashboard();
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem('tg_auth');
+            location.reload();
+        }
+
+        function initDashboard() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('admin-dashboard').classList.remove('hidden');
+            document.getElementById('input-18k').value = storeData.goldPrice18k;
+            document.getElementById('input-24k').value = storeData.goldPrice24k;
+            document.getElementById('input-coin').value = storeData.coinPrice;
+            renderStats();
+            renderProductsTable();
+            lucide.createIcons();
+        }
+
+        function saveToStorage() {
+            localStorage.setItem('tg_admin_data', JSON.stringify(storeData));
+            renderStats();
+            renderProductsTable();
+        }
+
+        function savePrices() {
+            storeData.goldPrice18k = Number(document.getElementById('input-18k').value) || 0;
+            storeData.goldPrice24k = Number(document.getElementById('input-24k').value) || 0;
+            storeData.coinPrice = Number(document.getElementById('input-coin').value) || 0;
+            saveToStorage();
+            showToast('نرخ‌های طلا با موفقیت در فروشگاه به‌روزرسانی شد.');
+        }
+
+        function renderStats() {
+            document.getElementById('stat-products').innerText = storeData.products.length.toLocaleString('fa-IR');
+            document.getElementById('stat-18k').innerText = storeData.goldPrice18k.toLocaleString('fa-IR') + ' ت';
+        }
+
+        function renderProductsTable() {
+            const tbody = document.getElementById('admin-products-table');
+            tbody.innerHTML = storeData.products.map(p => `
+                <tr class="hover:bg-cream/60">
+                    <td class="py-3 px-2"><img src="${p.images[0]}" class="w-12 h-12 rounded-xl object-cover border border-gold/20"></td>
+                    <td class="py-3 px-2">
+                        <div class="font-bold text-royal">${p.name}</div>
+                        <div class="text-[11px] text-ink/50">کد: ${p.code}</div>
+                    </td>
+                    <td class="py-3 px-2 text-xs">${p.category}</td>
+                    <td class="py-3 px-2 text-xs">${p.weight} گرم / ${p.wagePercent}%</td>
+                    <td class="py-3 px-2">
+                        <span class="px-2 py-0.5 rounded-md text-[10px] font-medium ${p.inStock ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}">
+                            ${p.inStock ? 'موجود' : 'ناموجود'}
+                        </span>
+                    </td>
+                    <td class="py-3 px-2 text-left space-x-1 space-x-reverse">
+                        <button onclick="openProductModal(${p.id})" class="px-2.5 py-1.5 bg-cream border border-gold/30 text-royal text-xs rounded-lg hover:bg-gold/20">ویرایش</button>
+                        <button onclick="deleteProduct(${p.id})" class="px-2.5 py-1.5 bg-red-50 text-red-600 text-xs rounded-lg hover:bg-red-100">حذف</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openProductModal(id = null) {
+            document.getElementById('product-modal').classList.remove('hidden');
+            if (id) {
+                const p = storeData.products.find(x => x.id === id);
+                document.getElementById('modal-title').innerText = 'ویرایش محصول';
+                document.getElementById('p-id').value = p.id;
+                document.getElementById('p-name').value = p.name;
+                document.getElementById('p-code').value = p.code;
+                document.getElementById('p-cat').value = p.category;
+                document.getElementById('p-weight').value = p.weight;
+                document.getElementById('p-wage').value = p.wagePercent;
+                document.getElementById('p-img').value = p.images[0];
+                document.getElementById('p-desc').value = p.desc || '';
+                document.getElementById('p-stock').checked = p.inStock;
+                document.getElementById('p-new').checked = p.isNew;
+            } else {
+                document.getElementById('modal-title').innerText = 'افزودن محصول جدید';
+                document.getElementById('p-id').value = '';
+                document.getElementById('p-name').value = '';
+                document.getElementById('p-code').value = '';
+                document.getElementById('p-weight').value = '';
+                document.getElementById('p-wage').value = '16';
+                document.getElementById('p-img').value = '';
+                document.getElementById('p-desc').value = '';
+                document.getElementById('p-stock').checked = true;
+                document.getElementById('p-new').checked = true;
+            }
+        }
+
+        function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); }
+
+        function saveProduct(e) {
+            e.preventDefault();
+            const idVal = document.getElementById('p-id').value;
+            const cat = document.getElementById('p-cat').value;
+            const newObj = {
+                id: idVal ? Number(idVal) : Date.now(),
+                name: document.getElementById('p-name').value.trim(),
+                code: document.getElementById('p-code').value.trim(),
+                category: cat,
+                weight: Number(document.getElementById('p-weight').value),
+                karat: cat === 'سرمایه‌گذاری' ? '۲۴ عیار (۹۹۵)' : '۱۸ عیار (۷۵۰)',
+                wagePercent: Number(document.getElementById('p-wage').value),
+                images: [document.getElementById('p-img').value.trim()],
+                desc: document.getElementById('p-desc').value.trim(),
+                inStock: document.getElementById('p-stock').checked,
+                isNew: document.getElementById('p-new').checked,
+                isBestseller: false
+            };
+
+            if (idVal) {
+                const idx = storeData.products.findIndex(x => x.id === Number(idVal));
+                if (idx > -1) storeData.products[idx] = newObj;
+            } else {
+                storeData.products.unshift(newObj);
+            }
+            saveToStorage();
+            closeProductModal();
+            showToast('محصول با موفقیت ذخیره شد.');
+        }
+
+        function deleteProduct(id) {
+            storeData.products = storeData.products.filter(x => x.id !== id);
+            saveToStorage();
+            showToast('محصول حذف شد.');
+        }
+
+        function exportData() {
+            const blob = new Blob([JSON.stringify(storeData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'tala-ghesseh-data.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importData(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    storeData = parsed;
+                    saveToStorage();
+                    document.getElementById('input-18k').value = storeData.goldPrice18k;
+                    document.getElementById('input-24k').value = storeData.goldPrice24k;
+                    document.getElementById('input-coin').value = storeData.coinPrice;
+                    showToast('اطلاعات با موفقیت بازیابی شد.');
+                } catch {
+                    showToast('فایل نامعتبر است.');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 2600);
+        }
+
+        if (sessionStorage.getItem('tg_auth') === '1') {
+            initDashboard();
+        } else {
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
