@@ -3,800 +3,1255 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>گالری طلا شروین - قیمت لحظه‌ای</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap">
+    <title>گالری طلای قصه | اصالت در قالب هنر</title>
+    <!-- فونت وزیرمتن -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royal: {
+                            DEFAULT: '#123D32',
+                            light: '#1D5142',
+                            dark: '#0A241D'
+                        },
+                        cream: {
+                            DEFAULT: '#F5F0E6',
+                            light: '#FBF9F4',
+                            dark: '#E9E1D2'
+                        },
+                        gold: {
+                            DEFAULT: '#B89A62',
+                            light: '#D4BE92',
+                            dark: '#967B48'
+                        },
+                        ink: '#252820'
+                    },
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- آیکون‌های Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Vazirmatn', Tahoma, sans-serif;
-        }
-        
-        body {
-            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
-            color: #fff;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            text-align: center;
-        }
-        
-        .container {
-            max-width: 450px;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        
-        .logo-container {
-            margin-bottom: 30px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 100%;
-        }
-        
-        .brand-logo {
-            width: 280px;
-            height: auto;
-            margin-bottom: -25px;
-            display: flex;
-            justify-content: center;
-        }
-        
-        .brand-logo img {
-            width: 100%;
-            height: auto;
-            max-width: 100%;
-            border: none;
-            background: transparent;
-            box-shadow: none;
-            border-radius: 0;
-        }
-        
-        .logo-text {
-            text-align: center;
-            width: 100%;
-        }
-        
-        .logo h1 {
-            font-size: 1.8rem;
-            margin-bottom: 8px;
-            color: #85d0cb;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            line-height: 1.3;
-        }
-        
-        .logo p {
-            font-size: 0.9rem;
-            opacity: 0.8;
-            font-weight: 400;
-            line-height: 1.2;
-        }
-        
-        .links {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-top: 0px;
-            width: 100%;
-            max-width: 100%;
-            align-items: center;
-        }
-        
-        .link-button,
-        .price-button {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px 20px;
-            background: rgba(133, 208, 203, 0.15);
-            color: #fff;
-            text-decoration: none;
-            border-radius: 12px;
-            font-weight: 500;
-            font-size: 1rem;
-            transition: all 0.4s ease;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(133, 208, 203, 0.2);
-            position: relative;
-            overflow: hidden;
-            width: 100%;
-            max-width: 450px;
-            cursor: pointer;
+        /* تنظیمات پایه و اسکرول نرم */
+        html {
+            scroll-behavior: smooth;
             -webkit-tap-highlight-color: transparent;
-            user-select: none;
         }
-        
-        .link-button:hover,
-        .price-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(133, 208, 203, 0.15);
-            border: 1px solid rgba(133, 208, 203, 0.3);
-            background: rgba(133, 208, 203, 0.25);
+        body {
+            background-color: #F5F0E6;
+            color: #252820;
+            font-family: 'Vazirmatn', sans-serif;
+            overflow-x: hidden;
         }
-        
-        .link-button i,
-        .price-button i {
-            font-size: 1.2rem;
-            color: #85d0cb;
-            flex-shrink: 0;
-            margin-left: 10px;
-            order: 1;
-        }
-        
-        .link-button span,
-        .price-button span {
-            flex: 1;
-            text-align: center;
-            order: 2;
-        }
-        
-        #priceIndicator {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            display: inline-block;
-            margin-right: 8px;
-            flex-shrink: 0;
-            order: 3;
-        }
-        
-        .live-indicator {
-            background: #f44336;
-            animation: pulse 2s infinite;
-            box-shadow: 0 0 8px rgba(244, 67, 54, 0.6);
-        }
-        
-        .offline-indicator {
-            background: #b0b0b0;
-        }
-        
-        @keyframes pulse {
-            0% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.6; transform: scale(1.15); }
-            100% { opacity: 1; transform: scale(1); }
-        }
-        
-        .price-section {
-            width: 100%;
-            max-width: 100%;
-            margin: 10px 0;
-        }
-        
-        .price-panel {
-            background: rgba(133, 208, 203, 0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(133, 208, 203, 0.2);
-            border-radius: 14px;
-            padding: 16px;
-            margin-top: 12px;
+        /* پنهان کردن اسکرول‌بار در نوارهای افقی موبایل */
+        .no-scrollbar::-webkit-scrollbar {
             display: none;
-            width: 100%;
-            max-width: 450px;
-            margin-left: auto;
-            margin-right: auto;
         }
-        
-        .price-panel.active {
-            display: block;
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
-        
-        .price-header {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 16px;
-            color: #85d0cb;
+        /* خط طلایی ظریف تزئینی */
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #B89A62, transparent);
         }
-        
-        .price-header i {
-            font-size: 1.2rem;
+        /* انیمیشن‌های نرم */
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
         }
-        
-        .price-header h3 {
-            font-size: 1.1rem;
-            font-weight: 600;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        
-        .price-category {
-            margin-bottom: 20px;
+        /* بزرگ‌نمایی تصویر در صفحه جزئیات */
+        .zoom-container:hover .zoom-img {
+            transform: scale(1.12);
         }
-        
-        .category-title {
-            color: #85d0cb;
-            font-size: 1rem;
-            margin-bottom: 12px;
-            padding-bottom: 6px;
-            border-bottom: 1px solid rgba(133, 208, 203, 0.3);
+        /* نمایش ایمن در بالای نوار پایین موبایل */
+        .pb-mobile-nav {
+            padding-bottom: 5.5rem;
         }
-        
-        .price-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 6px;
-        }
-        
-        .price-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 12px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .price-label {
-            font-weight: 500;
-            color: #e0e0e0;
-            font-size: 0.85rem;
-        }
-        
-        .price-value {
-            font-weight: 600;
-            direction: ltr;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.85rem;
-            text-align: left;
-            min-width: 80px;
-        }
-        
-        .price-arrow {
-            font-size: 0.8rem;
-        }
-        
-        .up { color: #4caf50; }
-        .down { color: #f44336; }
-        .neutral { color: #b0b0b0; }
-        
-        .price-time {
-            text-align: center;
-            margin-top: 16px;
-            font-size: 0.75rem;
-            color: #85d0cb;
-            font-weight: 500;
-            line-height: 1.3;
-        }
-        
-        .time-status {
-            text-align: center;
-            margin-top: 6px;
-            font-size: 0.65rem;
-            opacity: 0.8;
-            color: #85d0cb;
-        }
-        
-        .loading {
-            text-align: center;
-            padding: 16px;
-            color: #85d0cb;
-        }
-        
-        .error {
-            text-align: center;
-            padding: 16px;
-            color: #f44336;
-            background: rgba(244, 67, 54, 0.1);
-            border-radius: 8px;
-            margin: 8px 0;
-        }
-        
-        .footer {
-            margin-top: 30px;
-            font-size: 0.75rem;
-            opacity: 0.6;
-            font-weight: 300;
-            text-align: center;
-            width: 100%;
-            background: transparent !important;
-            color: #fff !important;
-            padding: 0 10px;
-        }
-        
-        .bg-glow {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 250px;
-            height: 250px;
-            background: radial-gradient(circle, rgba(133, 208, 203, 0.1) 0%, rgba(133, 208, 203, 0) 70%);
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        /* ==== ریسپانسیو موبایل - بهینه‌شده ==== */
-        @media (max-width: 480px) {
-            body {
-                padding: 15px;
-                justify-content: flex-start;
-                padding-top: 20px;
-            }
-            
-            .container { 
-                padding: 0;
-                max-width: 100%;
-            }
-            
-            .logo-container {
-                margin-bottom: 25px;
-            }
-            
-            .brand-logo { 
-                width: 220px; 
-                margin-bottom: -30px;
-            }
-            
-            .logo h1 {
-                font-size: 1.5rem;
-                margin-bottom: 4px;
-            }
-            
-            .logo p {
-                font-size: 0.85rem;
-            }
-            
-            .links {
-                gap: 10px;
-                margin-top: 0;
-                align-items: center;
-            }
-            
-            .link-button, 
-            .price-button {
-                padding: 12px 18px;
-                font-size: 0.92rem;
-                border-radius: 10px;
-                min-height: 48px;
-                width: 90%;
-                max-width: 380px;
-                justify-content: space-between;
-                gap: 12px;
-                display: flex;
-                align-items: center;
-            }
-            
-            .link-button i, 
-            .price-button i {
-                font-size: 1.1rem;
-                margin: 0;
-                order: 1;
-            }
-            
-            .link-button span,
-            .price-button span {
-                flex: 1;
-                text-align: center;
-                margin: 0;
-                order: 2;
-            }
-            
-            #priceIndicator {
-                margin: 0;
-                order: 3;
-            }
-            
-            .price-panel { 
-                padding: 14px; 
-                margin-top: 10px;
-                border-radius: 12px;
-                max-width: 380px;
-                width: 90%;
-                margin-left: auto;
-                margin-right: auto;
-            }
-            
-            .price-item { 
-                padding: 8px 10px; 
-            }
-            
-            .price-label, 
-            .price-value { 
-                font-size: 0.8rem; 
-            }
-            
-            .price-header h3 {
-                font-size: 1rem;
-            }
-            
-            .category-title {
-                font-size: 0.9rem;
-            }
-            
-            .price-value {
-                min-width: 70px;
-            }
-        }
-
-        @media (max-width: 360px) {
-            .brand-logo {
-                width: 190px;
-                margin-bottom: -28px;
-            }
-            
-            .logo h1 {
-                font-size: 1.35rem;
-            }
-            
-            .logo p {
-                font-size: 0.8rem;
-            }
-            
-            .link-button, 
-            .price-button {
-                padding: 11px 16px;
-                font-size: 0.88rem;
-                min-height: 44px;
-                gap: 10px;
-                max-width: 340px;
-                width: 92%;
-            }
-            
-            .link-button i, 
-            .price-button i {
-                font-size: 1rem;
-            }
-        }
-
-        @media (max-width: 320px) {
-            .brand-logo { 
-                width: 170px; 
-                margin-bottom: -25px;
-            }
-            
-            .logo h1 {
-                font-size: 1.25rem;
-            }
-            
-            .link-button, 
-            .price-button { 
-                padding: 10px 14px; 
-                font-size: 0.85rem;
-                gap: 8px;
-                max-width: 300px;
-                width: 94%;
-            }
-            
-            .price-value {
-                min-width: 60px;
-                font-size: 0.75rem;
-            }
-            
-            .price-label {
-                font-size: 0.75rem;
+        @media (min-width: 768px) {
+            .pb-mobile-nav {
+                padding-bottom: 0;
             }
         }
     </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
-    <div class="bg-glow"></div>
-    
-    <div class="container">
-        <div class="logo-container">
-            <div class="brand-logo">
-                <img src="https://s6.uupload.ir/files/hia_copy_zd8w.png" alt="گالری طلا شروین">
-            </div>
-            <div class="logo">
-                <div class="logo-text">
-                    <h1>گالری طلا شروین</h1>
-                    <p>قیمت لحظه‌ای طلا و سکه</p>
-                </div>
-            </div>
-        </div>
-        
-        <!-- ==== دکمه‌ها و پنل قیمت ==== -->
-        <div class="links">
-            <!-- دکمه قیمت لحظه‌ای - مستقیم زیر links -->
-            <div class="price-button" onclick="togglePricePanel()">
-                <i class="fas fa-chart-line"></i>
-                <span>قیمت لحظه‌ای</span>
-                <div id="priceIndicator" class="live-indicator"></div>
-            </div>
+<body class="bg-cream text-ink pb-mobile-nav antialiased selection:bg-royal selection:text-cream-light">
 
-            <!-- پنل قیمت - داخل price-section -->
-            <div class="price-section">
-                <div class="price-panel" id="pricePanel">
-                    <div class="price-header">
-                        <i class="fas fa-coins"></i>
-                        <h3>قیمت‌های لحظه‌ای</h3>
-                    </div>
-                    
-                    <div id="priceContainer">
-                        <div class="loading">
-                            <i class="fas fa-spinner fa-spin"></i>
-                            <p>در حال دریافت قیمت‌ها...</p>
-                        </div>
-                    </div>
-                    
-                    <div class="price-time">
-                        <span id="updateTime">آخرین بروزرسانی: -</span>
-                    </div>
-                    <div class="time-status">
-                        <span id="timeStatus">وضعیت: بررسی زمان...</span>
-                    </div>
-                </div>
+    <!-- نوار قیمت لحظه‌ای طلا (ثابت در بالا) -->
+    <div id="gold-ticker" class="bg-royal-dark text-cream-light text-xs py-2 px-4 sticky top-0 z-50 border-b border-gold/25">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 overflow-x-auto no-scrollbar whitespace-nowrap">
+            <div class="flex items-center gap-2 shrink-0">
+                <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                <span class="text-gold font-medium">نرخ لحظه‌ای طلا:</span>
             </div>
-            
-            <!-- بقیه دکمه‌ها -->
-            <a href="https://maps.app.goo.gl/yXq4s3RH57QH6VCB9" class="link-button" target="_blank">
-                <i class="fas fa-map-marker-alt"></i>
-                <span>آدرس گالری</span>
-            </a>
-            
-            <a href="https://instagram.com/shervin.goldgallery" class="link-button" target="_blank">
-                <i class="fab fa-instagram"></i>
-                <span>اینستاگرام</span>
-            </a>
-            
-            <a href="https://wa.me/989367499217" class="link-button" target="_blank">
-                <i class="fab fa-whatsapp"></i>
-                <span>ثبت سفارش</span>
-            </a>
-        </div>
-        
-        <div class="footer">
-            <p>© 2025 گالری طلا شروین / طراح امیرجهانی. تمامی حقوق محفوظ است.</p>
+            <div class="flex items-center gap-5 shrink-0" id="ticker-values">
+                <span>طلای ۱۸ عیار: <strong class="text-white font-semibold" id="ticker-18k">۴,۶۸۵,۰۰۰</strong> تومان</span>
+                <span class="hidden sm:inline text-gold/40">|</span>
+                <span class="hidden sm:inline">طلای ۲۴ عیار: <strong class="text-white font-semibold" id="ticker-24k">۶,۲۴۶,۰۰۰</strong> تومان</span>
+                <span class="hidden md:inline text-gold/40">|</span>
+                <span class="hidden md:inline">سکه تمام امامی: <strong class="text-white font-semibold" id="ticker-coin">۵۱,۸۰۰,۰۰۰</strong> تومان</span>
+            </div>
+            <span class="text-[10px] text-cream/60 hidden lg:inline">بروزرسانی: همین الان</span>
         </div>
     </div>
 
-    <script>
-        const API_URL = "https://BrsApi.ir/Api/Market/Gold_Currency.php?key=FreeE4uMPdiKOdaCSkCF5AsR7Qw1kh4w";
-        let pricePanelVisible = false;
-        let apiCallCount = 0;
-        let lastApiCallDate = null;
-        let lastUpdateTime = null;
-        let isActiveTime = false;
-        let cachedPrices = null;
-
-        function toPersianNumbers(num) {
-            const persianNumbers = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
-            return num.toString().replace(/\d/g, function(match) {
-                return persianNumbers[parseInt(match)];
-            });
-        }
-
-        function toJalaliDate(date) {
-            if (!date || isNaN(date)) return 'ندارد';
-            const options = { 
-                day: 'numeric', 
-                month: 'long', 
-                year: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit',
-                timeZone: 'Asia/Tehran'
-            };
-            const parts = date.toLocaleDateString('fa-IR', options).split(' ');
-            const day = parts[0];
-            const month = parts[1];
-            const year = parts[2];
-            const time = date.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
-            return `${day} ${month} ${year} - ${time}`;
-        }
-
-        function getTehranTime() {
-            return new Date();
-        }
-
-        function checkActiveTime() {
-            const tehranTime = getTehranTime();
-            const hour = tehranTime.getHours();
-            const minute = tehranTime.getMinutes();
-            const currentTime = hour + minute / 60;
-            isActiveTime = (currentTime >= 11 && currentTime < 20);
-            updateTimeStatus();
-            return isActiveTime;
-        }
-
-        function updateTimeStatus() {
-            const statusElement = document.getElementById('timeStatus');
-            const indicator = document.getElementById('priceIndicator');
+    <!-- هدر اصلی (دسکتاپ و موبایل) -->
+    <header class="bg-cream-light/95 backdrop-blur-md border-b border-gold/20 sticky top-[33px] z-40">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between">
             
-            if (isActiveTime) {
-                statusElement.innerHTML = `آنلاین - در حال به‌روزرسانی خودکار`;
-                indicator.className = 'live-indicator';
-            } else {
-                statusElement.innerHTML = `آخرین قیمت‌ها تا ساعت ۲۰:۰۰ امروز`;
-                indicator.className = 'offline-indicator';
+            <!-- بخش راست: دکمه منو موبایل + لوگو -->
+            <div class="flex items-center gap-3">
+                <button onclick="openMobileMenu()" class="md:hidden p-2 -mr-2 text-royal hover:bg-cream rounded-xl transition" aria-label="منو">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+                <a href="#" onclick="showPage('home'); return false;" class="flex items-center gap-2.5 group">
+                    <!-- لوگوی SVG اختصاصی طلای قصه -->
+                    <svg class="w-8 h-8 md:w-10 md:h-10 text-royal transition-transform duration-300 group-hover:scale-105" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="24" y="4" width="28.28" height="28.28" transform="rotate(45 24 4)" stroke="#B89A62" stroke-width="1.5"/>
+                        <rect x="24" y="10" width="19.8" height="19.8" transform="rotate(45 24 10)" stroke="#123D32" stroke-width="1.5"/>
+                        <circle cx="24" cy="24" r="3.5" fill="#B89A62"/>
+                    </svg>
+                    <div class="flex flex-col">
+                        <span class="text-lg md:text-xl font-bold text-royal tracking-tight leading-none">طلای قصه</span>
+                        <span class="text-[10px] md:text-[11px] text-gold-dark font-medium mt-1 tracking-wider">گالری طلا و جواهر</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- منوی دسکتاپ -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ink">
+                <a href="#" onclick="showPage('home'); return false;" class="nav-link hover:text-royal transition py-2 border-b-2 border-transparent" data-page="home">صفحه اصلی</a>
+                <a href="#" onclick="navigateToProducts('all'); return false;" class="nav-link hover:text-royal transition py-2 border-b-2 border-transparent" data-page="products">محصولات</a>
+                <a href="#" onclick="navigateToProducts('سرمایه‌گذاری'); return false;" class="hover:text-royal transition py-2">طلاهای سرمایه‌گذاری</a>
+                <a href="#gold-rates-section" onclick="showPage('home')" class="hover:text-royal transition py-2">قیمت روز طلا</a>
+                <a href="#about-section" onclick="showPage('home')" class="hover:text-royal transition py-2">درباره گالری</a>
+            </nav>
+
+            <!-- بخش چپ: آیکون‌های کاربردی -->
+            <div class="flex items-center gap-1.5 md:gap-3">
+                <button onclick="openSearchModal()" class="p-2.5 text-royal hover:bg-cream rounded-xl transition" aria-label="جستجو">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                </button>
+                <button onclick="openWishlistDrawer()" class="hidden md:flex p-2.5 text-royal hover:bg-cream rounded-xl transition relative" aria-label="علاقه‌مندی‌ها">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                    <span id="header-wishlist-count" class="hidden absolute top-1.5 right-1.5 w-4 h-4 bg-gold text-white text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
+                </button>
+                <button onclick="openCartDrawer()" class="p-2.5 text-royal hover:bg-cream rounded-xl transition relative" aria-label="سبد خرید">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span id="header-cart-count" class="hidden absolute top-1.5 right-1.5 w-4 h-4 bg-royal text-cream-light text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================== صفحه اصلی ======================== -->
+    <main id="page-home" class="fade-in">
+        
+        <!-- بنر اصلی (Hero) -->
+        <section class="relative bg-royal text-cream-light overflow-hidden">
+            <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#B89A62 1px, transparent 1px); background-size: 28px 28px;"></div>
+            <div class="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center relative z-10">
+                <div class="md:col-span-6 text-center md:text-right space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold/40 bg-royal-light/60 text-gold-light text-xs font-medium">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>کالکشن جدید پاییز و زمستان ۱۴۰۵</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-cream-light">
+                        هر قطعه طلا،<br>
+                        <span class="text-gold">راوی یک قصه ماندگار</span>
+                    </h1>
+                    <p class="text-cream/80 text-sm md:text-base leading-relaxed max-w-lg mx-auto md:mx-0">
+                        گالری طلای قصه با ترکیب هنر اصیل طلاگری ایرانی و مینیمالیسم مدرن، زیورآلاتی خاص و بی‌زمان برای لحظه‌های درخشان شما خلق می‌کند.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3 pt-2">
+                        <button onclick="navigateToProducts('all')" class="w-full sm:w-auto px-8 py-3.5 bg-gold text-royal-dark font-semibold rounded-xl hover:bg-gold-light transition shadow-lg shadow-black/20 flex items-center justify-center gap-2">
+                            <span>مشاهده کالکشن</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="navigateToProducts('سرمایه‌گذاری')" class="w-full sm:w-auto px-7 py-3.5 border border-cream/30 text-cream-light font-medium rounded-xl hover:bg-royal-light transition">
+                            طلاهای سرمایه‌گذاری
+                        </button>
+                    </div>
+                </div>
+                <div class="md:col-span-6 relative">
+                    <div class="relative rounded-2xl overflow-hidden border border-gold/30 shadow-2xl aspect-[4/3] md:aspect-[5/4]">
+                        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1000&q=80" 
+                             onerror="this.src='https://placehold.co/800x640/1D5142/B89A62?text=Tala+Ghesseh+Gallery'"
+                             alt="گالری طلای قصه" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-royal/70 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 right-4 left-4 flex items-center justify-between text-xs bg-royal-dark/80 backdrop-blur-sm border border-gold/25 rounded-xl p-3">
+                            <div>
+                                <p class="text-gold font-medium">ضمانت اصالت و عیار ۱۸</p>
+                                <p class="text-cream/80 mt-0.5">همراه با فاکتور رسمی اتحادیه</p>
+                            </div>
+                            <i data-lucide="shield-check" class="w-6 h-6 text-gold shrink-0"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- دسته‌بندی محصولات (اسکرول افقی در موبایل) -->
+        <section class="py-10 md:py-16 max-w-7xl mx-auto px-4 md:px-6">
+            <div class="flex items-end justify-between mb-6 md:mb-10">
+                <div>
+                    <span class="text-gold-dark text-xs font-semibold tracking-wider">دسته‌بندی‌ها</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-royal mt-1">انتخاب بر اساس سبک شما</h2>
+                </div>
+                <button onclick="navigateToProducts('all')" class="text-xs md:text-sm font-medium text-royal hover:text-gold transition flex items-center gap-1">
+                    <span>همه محصولات</span>
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="home-categories" class="flex md:grid md:grid-cols-6 gap-3 md:gap-5 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 md:mx-0 md:px-0">
+                <!-- توسط جاوااسکریپت پر می‌شود -->
+            </div>
+        </section>
+
+        <div class="gold-divider max-w-7xl mx-auto"></div>
+
+        <!-- محصولات جدید و پرفروش -->
+        <section class="py-10 md:py-16 max-w-7xl mx-auto px-4 md:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 md:mb-10">
+                <div>
+                    <span class="text-gold-dark text-xs font-semibold tracking-wider">ویترین منتخب</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-royal mt-1">محصولات جدید و پرفروش</h2>
+                </div>
+                <div class="flex items-center gap-2 bg-cream-light p-1 rounded-xl border border-gold/20 self-start">
+                    <button onclick="filterHomeShowcase('all', this)" class="showcase-tab active px-4 py-1.5 text-xs font-medium rounded-lg bg-royal text-cream-light transition">همه</button>
+                    <button onclick="filterHomeShowcase('new', this)" class="showcase-tab px-4 py-1.5 text-xs font-medium rounded-lg text-ink hover:text-royal transition">جدیدترین‌ها</button>
+                    <button onclick="filterHomeShowcase('bestseller', this)" class="showcase-tab px-4 py-1.5 text-xs font-medium rounded-lg text-ink hover:text-royal transition">پرفروش‌ها</button>
+                </div>
+            </div>
+            <div id="home-products-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
+                <!-- توسط جاوااسکریپت پر می‌شود -->
+            </div>
+            <div class="mt-8 text-center">
+                <button onclick="navigateToProducts('all')" class="px-8 py-3 border border-royal text-royal font-medium text-sm rounded-xl hover:bg-royal hover:text-cream-light transition">
+                    مشاهده کامل فروشگاه
+                </button>
+            </div>
+        </section>
+
+        <!-- بخش قیمت روز طلا -->
+        <section id="gold-rates-section" class="py-10 md:py-16 bg-cream-light border-y border-gold/20">
+            <div class="max-w-7xl mx-auto px-4 md:px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-gold-dark text-xs font-semibold tracking-wider">شفافیت قیمت</span>
+                        <h2 class="text-xl md:text-2xl font-bold text-royal mt-1">تابلوی قیمت روز طلا و سکه</h2>
+                    </div>
+                    <p class="text-xs text-ink/70 flex items-center gap-1.5">
+                        <i data-lucide="clock" class="w-4 h-4 text-gold"></i>
+                        <span>قیمت محصولات بر اساس نرخ لحظه‌ای طلای ۱۸ عیار محاسبه می‌شود.</span>
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
+                    <div class="bg-cream p-4 md:p-5 rounded-2xl border border-gold/25">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-medium text-ink/70">هر گرم طلای ۱۸ عیار</span>
+                            <i data-lucide="trending-up" class="w-4 h-4 text-emerald-700"></i>
+                        </div>
+                        <p class="text-lg md:text-xl font-bold text-royal">۴,۶۸۵,۰۰۰ <span class="text-xs font-normal text-ink/60">تومان</span></p>
+                        <span class="inline-block mt-2 text-[11px] px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-md">+۰.۸٪ امروز</span>
+                    </div>
+                    <div class="bg-cream p-4 md:p-5 rounded-2xl border border-gold/25">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-medium text-ink/70">هر گرم طلای ۲۴ عیار</span>
+                            <i data-lucide="trending-up" class="w-4 h-4 text-emerald-700"></i>
+                        </div>
+                        <p class="text-lg md:text-xl font-bold text-royal">۶,۲۴۶,۰۰۰ <span class="text-xs font-normal text-ink/60">تومان</span></p>
+                        <span class="inline-block mt-2 text-[11px] px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-md">+۰.۷٪ امروز</span>
+                    </div>
+                    <div class="bg-cream p-4 md:p-5 rounded-2xl border border-gold/25">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-medium text-ink/70">سکه تمام بهار (امامی)</span>
+                            <i data-lucide="minus" class="w-4 h-4 text-gold-dark"></i>
+                        </div>
+                        <p class="text-lg md:text-xl font-bold text-royal">۵۱,۸۰۰,۰۰۰ <span class="text-xs font-normal text-ink/60">تومان</span></p>
+                        <span class="inline-block mt-2 text-[11px] px-2 py-0.5 bg-gold/15 text-gold-dark rounded-md">ثابت</span>
+                    </div>
+                    <div class="bg-cream p-4 md:p-5 rounded-2xl border border-gold/25">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-medium text-ink/70">انس جهانی طلا</span>
+                            <i data-lucide="globe" class="w-4 h-4 text-royal"></i>
+                        </div>
+                        <p class="text-lg md:text-xl font-bold text-royal">۲,۶۸۴ <span class="text-xs font-normal text-ink/60">دلار</span></p>
+                        <span class="inline-block mt-2 text-[11px] px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-md">+۰.۴٪ امروز</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- معرفی کوتاه گالری و مزایای خرید -->
+        <section id="about-section" class="py-12 md:py-20 max-w-7xl mx-auto px-4 md:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-5 space-y-4">
+                    <span class="text-gold-dark text-xs font-semibold tracking-wider">درباره طلای قصه</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-royal leading-snug">تعهد ما به اصالت، ظرافت و شفافیت در هر معامله</h2>
+                    <p class="text-sm text-ink/80 leading-relaxed">
+                        در گالری طلای قصه، هر اثر پیش از قرار گرفتن در ویترین، از نظر کیفیت ساخت، دقیق‌ترین وزن و عیار استاندارد (۷۵۰) بررسی می‌شود. هدف ما ارائه تجربه‌ای آرام، لوکس و قابل اعتماد برای خرید طلای زینتی و سرمایه‌گذاری است.
+                    </p>
+                    <div class="pt-2 flex items-center gap-3">
+                        <a href="https://wa.me/989120000000" target="_blank" class="px-6 py-3 bg-royal text-cream-light text-sm font-medium rounded-xl hover:bg-royal-light transition flex items-center gap-2">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>مشاوره خرید</span>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="px-6 py-3 border border-gold text-royal text-sm font-medium rounded-xl hover:bg-gold/10 transition flex items-center gap-2">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                            <span>اینستاگرام</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 grid grid-cols-2 gap-3 md:gap-5">
+                    <div class="bg-cream-light p-5 rounded-2xl border border-gold/20 space-y-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-royal/10 text-royal flex items-center justify-center">
+                            <i data-lucide="award" class="w-5 h-5 text-gold-dark"></i>
+                        </div>
+                        <h3 class="font-bold text-royal text-sm md:text-base">تضمین عیار و فاکتور رسمی</h3>
+                        <p class="text-xs text-ink/70 leading-relaxed">ارائه فاکتور معتبر اتحادیه طلا و جواهر همراه با مهر رسمی گالری برای تمام خریدها.</p>
+                    </div>
+                    <div class="bg-cream-light p-5 rounded-2xl border border-gold/20 space-y-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-royal/10 text-royal flex items-center justify-center">
+                            <i data-lucide="truck" class="w-5 h-5 text-gold-dark"></i>
+                        </div>
+                        <h3 class="font-bold text-royal text-sm md:text-base">ارسال بیمه‌شده سراسر کشور</h3>
+                        <p class="text-xs text-ink/70 leading-relaxed">بسته‌بندی اختصاصی هدیه و ارسال ایمن با بیمه کامل به تمامی شهرهای ایران.</p>
+                    </div>
+                    <div class="bg-cream-light p-5 rounded-2xl border border-gold/20 space-y-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-royal/10 text-royal flex items-center justify-center">
+                            <i data-lucide="refresh-cw" class="w-5 h-5 text-gold-dark"></i>
+                        </div>
+                        <h3 class="font-bold text-royal text-sm md:text-base">امکان تعویض و بازخرید</h3>
+                        <p class="text-xs text-ink/70 leading-relaxed">تعویض بی‌دردسر محصولات و بازخرید منصفانه بر اساس نرخ روز اتحادیه.</p>
+                    </div>
+                    <div class="bg-cream-light p-5 rounded-2xl border border-gold/20 space-y-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-royal/10 text-royal flex items-center justify-center">
+                            <i data-lucide="gem" class="w-5 h-5 text-gold-dark"></i>
+                        </div>
+                        <h3 class="font-bold text-royal text-sm md:text-base">طراحی خاص و محدود</h3>
+                        <p class="text-xs text-ink/70 leading-relaxed">تولید در تعداد محدود با پرداخت بی‌نقص برای سلیقه‌های خاص و مینیمال.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================== صفحه محصولات ======================== -->
+    <main id="page-products" class="hidden fade-in max-w-7xl mx-auto px-4 md:px-6 py-8 md:py-12">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+                <div class="text-xs text-ink/60 mb-1 flex items-center gap-1.5">
+                    <button onclick="showPage('home')" class="hover:text-royal">خانه</button>
+                    <span>/</span>
+                    <span class="text-royal font-medium">محصولات</span>
+                </div>
+                <h1 class="text-2xl font-bold text-royal" id="products-page-title">تمام محصولات</h1>
+            </div>
+
+            <!-- نوار فیلتر و مرتب‌سازی موبایل -->
+            <div class="flex md:hidden items-center gap-2">
+                <button onclick="openFilterSheet()" class="flex-1 py-2.5 px-4 bg-cream-light border border-gold/30 rounded-xl text-sm font-medium text-royal flex items-center justify-center gap-2">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                    <span>فیلتر و مرتب‌سازی</span>
+                </button>
+            </div>
+
+            <!-- مرتب‌سازی دسکتاپ -->
+            <div class="hidden md:flex items-center gap-3">
+                <span class="text-xs text-ink/70" id="desktop-result-count">۰ محصول</span>
+                <select id="desktop-sort" onchange="applyFilters()" class="bg-cream-light border border-gold/30 text-sm rounded-xl px-4 py-2 text-royal focus:outline-none focus:border-royal">
+                    <option value="newest">جدیدترین‌ها</option>
+                    <option value="price-asc">ارزان‌ترین به گران‌ترین</option>
+                    <option value="price-desc">گران‌ترین به ارزان‌ترین</option>
+                    <option value="weight-asc">سبک‌ترین به سنگین‌ترین</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- دسته‌بندی افقی سریع در صفحه محصولات -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6 border-b border-gold/20" id="products-category-pills">
+            <!-- توسط جاوااسکریپت پر می‌شود -->
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+            <!-- سایدبار فیلتر دسکتاپ -->
+            <aside class="hidden md:block md:col-span-3 space-y-6">
+                <div class="bg-cream-light p-5 rounded-2xl border border-gold/20 sticky top-36 space-y-6">
+                    <div class="flex items-center justify-between border-b border-gold/15 pb-3">
+                        <h3 class="font-bold text-royal text-sm">فیلترها</h3>
+                        <button onclick="resetFilters()" class="text-xs text-gold-dark hover:underline">حذف همه</button>
+                    </div>
+                    <div>
+                        <label class="text-xs font-semibold text-ink block mb-3">محدوده قیمت (تومان)</label>
+                        <div class="space-y-2 text-xs">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="desktop-price" value="all" checked onchange="applyFilters()" class="accent-royal">
+                                <span>همه قیمت‌ها</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="desktop-price" value="0-25000000" onchange="applyFilters()" class="accent-royal">
+                                <span>زیر ۲۵ میلیون تومان</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="desktop-price" value="25000000-50000000" onchange="applyFilters()" class="accent-royal">
+                                <span>۲۵ تا ۵۰ میلیون تومان</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="desktop-price" value="50000000-999999999" onchange="applyFilters()" class="accent-royal">
+                                <span>بالای ۵۰ میلیون تومان</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="flex items-center gap-2 text-xs cursor-pointer">
+                            <input type="checkbox" id="desktop-in-stock" onchange="applyFilters()" class="accent-royal w-4 h-4 rounded">
+                            <span>فقط کالاهای موجود</span>
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- شبکه محصولات -->
+            <div class="md:col-span-9">
+                <div id="products-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
+                    <!-- توسط جاوااسکریپت پر می‌شود -->
+                </div>
+                <div id="products-empty" class="hidden text-center py-16 bg-cream-light rounded-2xl border border-gold/20">
+                    <i data-lucide="search-x" class="w-12 h-12 text-gold/60 mx-auto mb-3"></i>
+                    <p class="font-bold text-royal">محصولی با این مشخصات یافت نشد</p>
+                    <p class="text-xs text-ink/60 mt-1">فیلترها را تغییر دهید یا جستجوی دیگری انجام دهید.</p>
+                    <button onclick="resetFilters()" class="mt-4 px-5 py-2 bg-royal text-cream-light text-xs rounded-xl">نمایش همه محصولات</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ======================== صفحه جزئیات محصول ======================== -->
+    <main id="page-detail" class="hidden fade-in max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-12 pb-28 md:pb-12">
+        <div id="detail-content">
+            <!-- توسط جاوااسکریپت پر می‌شود -->
+        </div>
+    </main>
+
+    <!-- ======================== فوتر ======================== -->
+    <footer class="bg-royal-dark text-cream-light mt-12 border-t border-gold/30">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="space-y-4 md:col-span-2">
+                <div class="flex items-center gap-2.5">
+                    <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="24" y="4" width="28.28" height="28.28" transform="rotate(45 24 4)" stroke="#B89A62" stroke-width="1.5"/>
+                        <circle cx="24" cy="24" r="3.5" fill="#B89A62"/>
+                    </svg>
+                    <span class="text-xl font-bold text-cream-light">گالری طلای قصه</span>
+                </div>
+                <p class="text-xs md:text-sm text-cream/70 leading-relaxed max-w-md">
+                    طراحی و عرضه زیورآلات طلا با سبک لوکس مینیمال، عیار ۱۸ استاندارد و تضمین اصالت. انتخابی شایسته برای هدیه و سرمایه‌گذاری هوشمند.
+                </p>
+                <div class="flex items-center gap-3 pt-2">
+                    <a href="https://instagram.com" target="_blank" class="w-9 h-9 rounded-lg bg-royal-light flex items-center justify-center text-gold hover:bg-gold hover:text-royal-dark transition" aria-label="اینستاگرام">
+                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                    </a>
+                    <a href="https://wa.me/989120000000" target="_blank" class="w-9 h-9 rounded-lg bg-royal-light flex items-center justify-center text-gold hover:bg-gold hover:text-royal-dark transition" aria-label="واتساپ">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    </a>
+                    <a href="tel:02188000000" class="w-9 h-9 rounded-lg bg-royal-light flex items-center justify-center text-gold hover:bg-gold hover:text-royal-dark transition" aria-label="تماس">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="space-y-3">
+                <h4 class="font-bold text-gold text-sm">دسترسی سریع</h4>
+                <ul class="space-y-2 text-xs md:text-sm text-cream/75">
+                    <li><a href="#" onclick="showPage('home'); return false;" class="hover:text-gold transition">صفحه اصلی</a></li>
+                    <li><a href="#" onclick="navigateToProducts('all'); return false;" class="hover:text-gold transition">فروشگاه محصولات</a></li>
+                    <li><a href="#" onclick="navigateToProducts('سرمایه‌گذاری'); return false;" class="hover:text-gold transition">طلاهای سرمایه‌گذاری</a></li>
+                    <li><a href="#gold-rates-section" onclick="showPage('home')" class="hover:text-gold transition">نرخ روز طلا</a></li>
+                </ul>
+            </div>
+            <div class="space-y-3">
+                <h4 class="font-bold text-gold text-sm">اطلاعات تماس</h4>
+                <ul class="space-y-2.5 text-xs md:text-sm text-cream/75">
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+                        <span>تهران، خیابان فرشته، مجتمع تجاری لوکس، طبقه اول</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="phone" class="w-4 h-4 text-gold shrink-0"></i>
+                        <span dir="ltr">021 - 88 00 00 00</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="clock" class="w-4 h-4 text-gold shrink-0"></i>
+                        <span>شنبه تا پنجشنبه، ۱۰:۳۰ تا ۲۰:۳۰</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gold/15 py-4 text-center text-[11px] text-cream/50">
+            © ۱۴۰۵ گالری طلای قصه — تمامی حقوق محفوظ است.
+        </div>
+    </footer>
+
+    <!-- ======================== منوی پایین صفحه موبایل (Bottom Navigation) ======================== -->
+    <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 bg-cream-light/95 backdrop-blur-md border-t border-gold/25 z-40 px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_20px_rgba(18,61,50,0.08)]">
+        <button onclick="showPage('home')" class="bnav-item flex flex-col items-center gap-1 py-1 px-3 text-royal" data-page="home">
+            <i data-lucide="home" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">خانه</span>
+        </button>
+        <button onclick="navigateToProducts('all')" class="bnav-item flex flex-col items-center gap-1 py-1 px-3 text-ink/60" data-page="products">
+            <i data-lucide="layout-grid" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">دسته‌بندی</span>
+        </button>
+        <button onclick="openSearchModal()" class="flex flex-col items-center gap-1 py-1 px-3 text-ink/60">
+            <i data-lucide="search" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">جستجو</span>
+        </button>
+        <button onclick="openWishlistDrawer()" class="flex flex-col items-center gap-1 py-1 px-3 text-ink/60 relative">
+            <i data-lucide="heart" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">علاقه‌مندی</span>
+            <span id="mobile-wishlist-badge" class="hidden absolute top-0.5 right-2 w-3.5 h-3.5 bg-gold text-white text-[9px] font-bold rounded-full flex items-center justify-center">0</span>
+        </button>
+        <button onclick="openCartDrawer()" class="flex flex-col items-center gap-1 py-1 px-3 text-ink/60 relative">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">سبد خرید</span>
+            <span id="mobile-cart-badge" class="hidden absolute top-0.5 right-2 w-3.5 h-3.5 bg-royal text-cream-light text-[9px] font-bold rounded-full flex items-center justify-center">0</span>
+        </button>
+    </nav>
+
+    <!-- ======================== منوی کشویی موبایل ======================== -->
+    <div id="mobile-menu-overlay" class="hidden fixed inset-0 bg-royal-dark/60 backdrop-blur-xs z-50" onclick="closeMobileMenu()">
+        <div class="w-4/5 max-w-xs h-full bg-cream-light p-6 flex flex-col justify-between shadow-2xl" onclick="event.stopPropagation()">
+            <div>
+                <div class="flex items-center justify-between border-b border-gold/20 pb-4 mb-6">
+                    <span class="text-lg font-bold text-royal">گالری طلای قصه</span>
+                    <button onclick="closeMobileMenu()" class="p-1.5 rounded-lg hover:bg-cream text-royal">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <ul class="space-y-4 text-sm font-medium text-ink">
+                    <li><button onclick="showPage('home'); closeMobileMenu();" class="w-full text-right py-1.5 flex items-center justify-between hover:text-royal"><span>صفحه اصلی</span><i data-lucide="chevron-left" class="w-4 h-4 text-gold"></i></button></li>
+                    <li><button onclick="navigateToProducts('all'); closeMobileMenu();" class="w-full text-right py-1.5 flex items-center justify-between hover:text-royal"><span>همه محصولات</span><i data-lucide="chevron-left" class="w-4 h-4 text-gold"></i></button></li>
+                    <li><button onclick="navigateToProducts('گردنبند'); closeMobileMenu();" class="w-full text-right py-1.5 flex items-center justify-between hover:text-royal"><span>گردنبند</span><i data-lucide="chevron-left" class="w-4 h-4 text-gold"></i></button></li>
+                    <li><button onclick="navigateToProducts('دستبند'); closeMobileMenu();" class="w-full text-right py-1.5 flex items-center justify-between hover:text-royal"><span>دستبند</span><i data-lucide="chevron-left" class="w-4 h-4 text-gold"></i></button></li>
+                    <li><button onclick="navigateToProducts('انگشتر'); closeMobileMenu();" class="w-full text-right py-1.5 flex items-center justify-between hover:text-royal"><span>انگشتر</span><i data-lucide="chevron-left" class="w-4 h-4 text-gold"></i></button></li>
+                    <li><button onclick="navigateToProducts('گوشواره'); closeMobileMenu();" class="w-full text-right py-1.5 flex items-center justify-between hover:text-royal"><span>گوشواره</span><i data-lucide="chevron-left" class="w-4 h-4 text-gold"></i></button></li>
+                    <li><button onclick="navigateToProducts('نیم‌ست'); closeMobileMenu();" class="w-full text-right py-1.5 flex items-center justify-between hover:text-royal"><span>نیم‌ست</span><i data-lucide="chevron-left" class="w-4 h-4 text-gold"></i></button></li>
+                    <li><button onclick="navigateToProducts('سرمایه‌گذاری'); closeMobileMenu();" class="w-full text-right py-1.5 flex items-center justify-between hover:text-royal"><span>طلاهای سرمایه‌گذاری</span><i data-lucide="chevron-left" class="w-4 h-4 text-gold"></i></button></li>
+                </ul>
+            </div>
+            <div class="border-t border-gold/20 pt-4 space-y-2.5">
+                <a href="https://wa.me/989120000000" target="_blank" class="w-full py-3 bg-royal text-cream-light rounded-xl text-xs font-medium flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>پشتیبانی واتساپ</span>
+                </a>
+                <a href="https://instagram.com" target="_blank" class="w-full py-3 border border-gold text-royal rounded-xl text-xs font-medium flex items-center justify-center gap-2">
+                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                    <span>صفحه اینستاگرام</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== Bottom Sheet فیلتر و مرتب‌سازی موبایل ======================== -->
+    <div id="filter-sheet-overlay" class="hidden fixed inset-0 bg-royal-dark/60 z-50 flex items-end" onclick="closeFilterSheet()">
+        <div class="w-full bg-cream-light rounded-t-3xl p-6 space-y-5 max-h-[85vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="w-12 h-1 bg-gold/40 rounded-full mx-auto -mt-2 mb-2"></div>
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-royal text-base">فیلتر و مرتب‌سازی</h3>
+                <button onclick="closeFilterSheet()" class="p-1.5 text-ink/60"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div>
+                <label class="text-xs font-bold text-ink block mb-2">مرتب‌سازی بر اساس</label>
+                <select id="mobile-sort" class="w-full bg-cream border border-gold/30 rounded-xl px-4 py-3 text-sm text-royal">
+                    <option value="newest">جدیدترین‌ها</option>
+                    <option value="price-asc">ارزان‌ترین</option>
+                    <option value="price-desc">گران‌ترین</option>
+                    <option value="weight-asc">سبک‌ترین</option>
+                </select>
+            </div>
+            <div>
+                <label class="text-xs font-bold text-ink block mb-2">محدوده قیمت</label>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <label class="p-3 border border-gold/25 rounded-xl flex items-center gap-2 bg-cream">
+                        <input type="radio" name="mobile-price" value="all" checked class="accent-royal"> همه‌ قیمت‌ها
+                    </label>
+                    <label class="p-3 border border-gold/25 rounded-xl flex items-center gap-2 bg-cream">
+                        <input type="radio" name="mobile-price" value="0-25000000" class="accent-royal"> زیر ۲۵ میلیون
+                    </label>
+                    <label class="p-3 border border-gold/25 rounded-xl flex items-center gap-2 bg-cream">
+                        <input type="radio" name="mobile-price" value="25000000-50000000" class="accent-royal"> ۲۵ تا ۵۰ میلیون
+                    </label>
+                    <label class="p-3 border border-gold/25 rounded-xl flex items-center gap-2 bg-cream">
+                        <input type="radio" name="mobile-price" value="50000000-999999999" class="accent-royal"> بالای ۵۰ میلیون
+                    </label>
+                </div>
+            </div>
+            <label class="flex items-center gap-2 text-sm text-ink pt-1">
+                <input type="checkbox" id="mobile-in-stock" class="accent-royal w-4 h-4">
+                <span>فقط نمایش محصولات موجود</span>
+            </label>
+            <div class="flex gap-3 pt-2">
+                <button onclick="applyMobileFilters()" class="flex-1 py-3.5 bg-royal text-cream-light font-semibold rounded-xl text-sm">اعمال فیلترها</button>
+                <button onclick="resetFilters(); closeFilterSheet();" class="px-5 py-3.5 border border-gold/40 text-royal font-medium rounded-xl text-sm">پاک کردن</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== مودال جستجوی سریع ======================== -->
+    <div id="search-modal" class="hidden fixed inset-0 bg-royal-dark/60 backdrop-blur-xs z-50 flex items-start justify-center p-4 pt-16" onclick="closeSearchModal()">
+        <div class="w-full max-w-xl bg-cream-light rounded-2xl shadow-2xl border border-gold/25 overflow-hidden" onclick="event.stopPropagation()">
+            <div class="p-4 border-b border-gold/20 flex items-center gap-3">
+                <i data-lucide="search" class="w-5 h-5 text-gold-dark shrink-0"></i>
+                <input type="text" id="quick-search-input" oninput="handleQuickSearch(this.value)" placeholder="نام محصول یا کد محصول را جستجو کنید... (مثال: گردنبند)" class="w-full bg-transparent text-sm text-ink focus:outline-none">
+                <button onclick="closeSearchModal()" class="p-1 text-ink/60 hover:text-royal"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="search-results" class="max-h-80 overflow-y-auto p-3 space-y-2">
+                <p class="text-xs text-center text-ink/60 py-6">برای شروع، نام یا کد اثر مورد نظر را تایپ کنید.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== کشوی سبد خرید ======================== -->
+    <div id="cart-drawer" class="hidden fixed inset-0 bg-royal-dark/60 z-50 flex justify-end" onclick="closeCartDrawer()">
+        <div class="w-full max-w-md bg-cream-light h-full flex flex-col shadow-2xl" onclick="event.stopPropagation()">
+            <div class="p-5 border-b border-gold/20 flex items-center justify-between">
+                <h3 class="font-bold text-royal flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-gold-dark"></i>
+                    <span>سبد خرید شما</span>
+                </h3>
+                <button onclick="closeCartDrawer()" class="p-1.5 hover:bg-cream rounded-lg text-royal"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+            <div id="cart-footer" class="p-5 border-t border-gold/20 bg-cream space-y-3">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-ink/80">جمع کل تخمینی:</span>
+                    <strong class="text-lg text-royal" id="cart-total-price">۰ تومان</strong>
+                </div>
+                <button onclick="checkoutOrder()" class="w-full py-3.5 bg-royal text-cream-light font-semibold rounded-xl hover:bg-royal-light transition flex items-center justify-center gap-2">
+                    <span>ثبت درخواست خرید در واتساپ</span>
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== کشوی علاقه‌مندی‌ها ======================== -->
+    <div id="wishlist-drawer" class="hidden fixed inset-0 bg-royal-dark/60 z-50 flex justify-end" onclick="closeWishlistDrawer()">
+        <div class="w-full max-w-md bg-cream-light h-full flex flex-col shadow-2xl" onclick="event.stopPropagation()">
+            <div class="p-5 border-b border-gold/20 flex items-center justify-between">
+                <h3 class="font-bold text-royal flex items-center gap-2">
+                    <i data-lucide="heart" class="w-5 h-5 text-gold-dark"></i>
+                    <span>لیست علاقه‌مندی‌ها</span>
+                </h3>
+                <button onclick="closeWishlistDrawer()" class="p-1.5 hover:bg-cream rounded-lg text-royal"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="wishlist-items" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- پیام اعلان (Toast) -->
+    <div id="toast" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 bg-royal-dark text-cream-light text-xs font-medium px-5 py-3 rounded-xl shadow-xl border border-gold/30 z-[60] flex items-center gap-2">
+        <i data-lucide="check-circle" class="w-4 h-4 text-gold"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <script>
+        // ======================== داده‌های پایه و مدیریت محصولات ========================
+        // قیمت پایه هر گرم طلای ۱۸ عیار (به تومان) — قابل ویرایش از یک نقطه برای آینده
+        const GOLD_PRICE_18K = 4685000;
+
+        const categories = [
+            { id: 'گردنبند', name: 'گردنبند', img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=400&q=80' },
+            { id: 'دستبند', name: 'دستبند', img: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=400&q=80' },
+            { id: 'انگشتر', name: 'انگشتر', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=400&q=80' },
+            { id: 'گوشواره', name: 'گوشواره', img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=400&q=80' },
+            { id: 'نیم‌ست', name: 'نیم‌ست', img: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=400&q=80' },
+            { id: 'سرمایه‌گذاری', name: 'طلاهای سرمایه‌گذاری', img: 'https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=400&q=80' }
+        ];
+
+        const products = [
+            {
+                id: 1,
+                code: 'GH-101',
+                name: 'گردنبند مینیمال برگ زیتون',
+                category: 'گردنبند',
+                weight: 4.85,
+                karat: '۱۸ عیار (۷۵۰)',
+                wagePercent: 18,
+                inStock: true,
+                isNew: true,
+                isBestseller: true,
+                images: [
+                    'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80'
+                ],
+                desc: 'طراحی ظریف و الهام‌گرفته از شاخه زیتون با پرداخت براق و قفل ایمن. مناسب برای استفاده روزمره و استایل‌های رسمی.'
+            },
+            {
+                id: 2,
+                code: 'GH-102',
+                name: 'دستبند زنجیری کارتیه ظریف',
+                category: 'دستبند',
+                weight: 7.40,
+                karat: '۱۸ عیار (۷۵۰)',
+                wagePercent: 15,
+                inStock: true,
+                isNew: false,
+                isBestseller: true,
+                images: [
+                    'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80'
+                ],
+                desc: 'دستبند کلاسیک با حلقه‌های تراش‌خورده و استحکام بالا. جلوه‌ای ماندگار و بی‌زمان روی مچ دست.'
+            },
+            {
+                id: 3,
+                code: 'GH-103',
+                name: 'انگشتر سولیتیر زمردی',
+                category: 'انگشتر',
+                weight: 3.60,
+                karat: '۱۸ عیار (۷۵۰)',
+                wagePercent: 20,
+                inStock: true,
+                isNew: true,
+                isBestseller: false,
+                images: [
+                    'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
+                ],
+                desc: 'انگشتر خاص طلای قصه با نگین اتمی سبز درباری با کیفیت بالا. طراحی مدرن و ظریف.'
+            },
+            {
+                id: 4,
+                code: 'GH-104',
+                name: 'گوشواره حلقه‌ای تراش ایتالیایی',
+                category: 'گوشواره',
+                weight: 3.15,
+                karat: '۱۸ عیار (۷۵۰)',
+                wagePercent: 16,
+                inStock: true,
+                isNew: true,
+                isBestseller: true,
+                images: [
+                    'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80'
+                ],
+                desc: 'گوشواره سبک و راحت با درخشش بی‌نظیر در زوایای مختلف نور.'
+            },
+            {
+                id: 5,
+                code: 'GH-105',
+                name: 'نیم‌ست مروارید پرورشی قصه',
+                category: 'نیم‌ست',
+                weight: 9.80,
+                karat: '۱۸ عیار (۷۵۰)',
+                wagePercent: 19,
+                inStock: true,
+                isNew: false,
+                isBestseller: true,
+                images: [
+                    'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80'
+                ],
+                desc: 'شامل گردنبند و گوشواره ست با مرواریدهای طبیعی و اتصالات طلای ۱۸ عیار.'
+            },
+            {
+                id: 6,
+                code: 'GH-106',
+                name: 'شمش طلای گرمی سرمایه‌گذاری (۵ گرمی)',
+                category: 'سرمایه‌گذاری',
+                weight: 5.00,
+                karat: '۲۴ عیار (۹۹۵)',
+                wagePercent: 3,
+                inStock: true,
+                isNew: false,
+                isBestseller: true,
+                images: [
+                    'https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=800&q=80'
+                ],
+                desc: 'شمش استاندارد بانکی با بسته‌بندی وکیوم هولوگرام‌دار و کمترین اجرت ممکن، مناسب سرمایه‌گذاری امن.'
+            },
+            {
+                id: 7,
+                code: 'GH-107',
+                name: 'انگشتر رینگ مینیمال مات',
+                category: 'انگشتر',
+                weight: 2.90,
+                karat: '۱۸ عیار (۷۵۰)',
+                wagePercent: 14,
+                inStock: false,
+                isNew: true,
+                isBestseller: false,
+                images: [
+                    'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80'
+                ],
+                desc: 'انگشتر ساده با بافت ساتن مات و لبه‌های صیقلی. امکان سفارش ساخت در سایز دلخواه.'
+            },
+            {
+                id: 8,
+                code: 'GH-108',
+                name: 'گردنبند پلاک اشک طلا',
+                category: 'گردنبند',
+                weight: 3.45,
+                karat: '۱۸ عیار (۷۵۰)',
+                wagePercent: 17,
+                inStock: true,
+                isNew: true,
+                isBestseller: false,
+                images: [
+                    'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80'
+                ],
+                desc: 'طراحی ظریف و مدرن با الهام از قطره اشک، هدیه‌ای به‌یادماندنی و شیک.'
             }
+        ];
+
+        // محاسبه قیمت نهایی محصول بر اساس وزن، نرخ روز و اجرت
+        function calcPrice(product) {
+            const base = product.weight * (product.category === 'سرمایه‌گذاری' ? 6246000 : GOLD_PRICE_18K);
+            const total = base * (1 + product.wagePercent / 100);
+            return Math.round(total / 10000) * 10000;
         }
 
-        function loadCachedPrices() {
-            const cached = localStorage.getItem('cachedGoldPrices');
-            if (cached) {
-                const data = JSON.parse(cached);
-                const cacheTime = new Date(data.timestamp);
-                const now = new Date();
-                const cacheHour = cacheTime.getHours();
-                const currentHour = now.getHours();
-                const cacheDate = cacheTime.toDateString();
-                const currentDate = now.toDateString();
-
-                if (cacheDate === currentDate && cacheHour >= 11) return true;
-                if (cacheDate !== currentDate && currentHour < 11) return true;
-            }
-            return false;
+        function formatPrice(num) {
+            return num.toLocaleString('fa-IR');
         }
 
-        function savePricesToCache(prices) {
-            const cacheData = { prices, timestamp: new Date().getTime() };
-            localStorage.setItem('cachedGoldPrices', JSON.stringify(cacheData));
-            cachedPrices = cacheData;
-        }
+        // وضعیت برنامه
+        let currentCategory = 'all';
+        let cart = JSON.parse(localStorage.getItem('tg_cart') || '[]');
+        let wishlist = JSON.parse(localStorage.getItem('tg_wishlist') || '[]');
 
-        function initializeApiCounter() {
-            const today = new Date().toDateString();
-            const stored = localStorage.getItem('apiUsage');
-            if (stored) {
-                const data = JSON.parse(stored);
-                if (data.date === today) apiCallCount = data.count;
-            }
-            lastApiCallDate = today;
-        }
-
-        function incrementApiCounter() {
-            const today = new Date().toDateString();
-            if (lastApiCallDate !== today) { apiCallCount = 0; lastApiCallDate = today; }
-            apiCallCount++;
-            localStorage.setItem('apiUsage', JSON.stringify({ date: today, count: apiCallCount }));
-        }
-
-        function formatPrice(price) {
-            if (!price) return '۰';
-            return new Intl.NumberFormat('fa-IR').format(Math.round(String(price).replace(/,/g, '')));
-        }
-
-        function formatOuncePrice(price) {
-            if (!price) return '۰';
-            const rawNumber = Math.round(String(price).replace(/,/g, '')).toString();
-            return toPersianNumbers(rawNumber);
-        }
-
-        function getArrowFromChange(changePercent) {
-            if (!changePercent) return { symbol: '●', class: 'neutral' };
-            if (changePercent > 0) return { symbol: '▲', class: 'up' };
-            if (changePercent < 0) return { symbol: '▼', class: 'down' };
-            return { symbol: '●', class: 'neutral' };
-        }
-
-        function togglePricePanel() {
-            const panel = document.getElementById('pricePanel');
-            pricePanelVisible = !pricePanelVisible;
-            if (pricePanelVisible) { panel.classList.add('active'); loadPrices(); }
-            else panel.classList.remove('active');
-        }
-
-        async function fetchGoldPrices() {
-            const response = await fetch(API_URL);
-            if (!response.ok) throw new Error(`خطا: ${response.status}`);
-            const data = await response.json();
-            incrementApiCounter();
-            return data;
-        }
-
-        function displayGoldPrices(data) {
-            if (!data || !data.gold) throw new Error('داده‌های طلا یافت نشد');
-            const goldItems = data.gold;
-            const currencyItems = data.currency || [];
-            let html = '';
-
-            html += `<div class="price-category"><div class="category-title">طلا و سکه</div><div class="price-grid">`;
-
-            const desiredOrder = ['انس طلا','طلای 18 عیار','سکه امامی','سکه بهار آزادی','نیم سکه','ربع سکه','سکه یک گرمی'];
-            const sortedItems = [];
-            desiredOrder.forEach(name => {
-                const item = goldItems.find(i => (i.name || '').includes(name));
-                if (item) sortedItems.push(item);
-            });
-            const itemsToShow = sortedItems.length > 0 ? sortedItems : goldItems.slice(0, 7);
-
-            itemsToShow.forEach(item => {
-                const arrow = getArrowFromChange(item.change_percent);
-                let name = item.name || 'نامشخص';
-                let price, unit = '';
-                
-                if (name.includes('انس طلا')) {
-                    name = 'انس طلا';
-                    price = formatOuncePrice(item.price);
-                    unit = '';
-                } else {
-                    price = formatPrice(item.price);
-                    unit = item.unit || '';
-                }
-                
-                html += `<div class="price-item"><span class="price-label">${name}</span><div class="price-value"><span class="price-arrow ${arrow.class}">${arrow.symbol}</span>${price} ${unit}</div></div>`;
-            });
-
-            html += `</div></div>`;
-
-            const dollarItem = currencyItems.find(i => (i.name || '').includes('دلار') || (i.name || '').includes('USD'));
-            if (dollarItem) {
-                const arrow = getArrowFromChange(dollarItem.change_percent);
-                const price = formatPrice(dollarItem.price);
-                const unit = dollarItem.unit || '';
-                html += `<div class="price-category"><div class="category-title">ارز</div><div class="price-grid"><div class="price-item"><span class="price-label">دلار آمریکا</span><div class="price-value"><span class="price-arrow ${arrow.class}">${arrow.symbol}</span>${price} ${unit}</div></div></div></div>`;
-            }
-
-            return html;
-        }
-
-        function displayPrices(data, isCached = false) {
-            const container = document.getElementById('priceContainer');
-            const now = getTehranTime();
-            if (!isCached) { lastUpdateTime = now; savePricesToCache(data); }
-
-            try {
-                container.innerHTML = displayGoldPrices(data);
-                const updateDate = isCached && cachedPrices ? new Date(cachedPrices.timestamp) : now;
-                document.getElementById('updateTime').textContent = 
-                    `آخرین بروزرسانی: ${updateDate ? toJalaliDate(updateDate) : 'ندارد'}`;
-            } catch (error) {
-                container.innerHTML = `<div class="error"><i class="fas fa-exclamation-triangle"></i><p>${error.message}</p></div>`;
-            }
-        }
-
-        async function loadPrices() {
-            const container = document.getElementById('priceContainer');
-            if (apiCallCount >= 1500) { 
-                container.innerHTML = `<div class="error"><p>محدودیت درخواست روزانه به پایان رسیده</p></div>`; 
-                return; 
-            }
-
-            checkActiveTime();
-
-            if (isActiveTime) {
-                try {
-                    const data = await fetchGoldPrices();
-                    displayPrices(data, false);
-                } catch {
-                    if (loadCachedPrices() && cachedPrices) displayPrices(cachedPrices.prices, true);
-                    else displayError('خطا در دریافت قیمت‌ها');
-                }
-            } else {
-                if (loadCachedPrices() && cachedPrices) {
-                    displayPrices(cachedPrices.prices, true);
-                } else {
-                    container.innerHTML = `
-                        <div style="background:transparent;border:none;color:#85d0cb;padding:15px 0;text-align:center;">
-                            <i class="far fa-clock" style="font-size:1.5rem;margin-bottom:10px;"></i>
-                            <p style="margin:8px 0;font-size:0.9rem;">هنوز قیمتی برای امروز ثبت نشده است</p>
-                            <p style="font-size:0.75rem;opacity:0.8;">به‌روزرسانی از ساعت ۱۱:۰۰ صبح آغاز می‌شود</p>
-                        </div>`;
-                    document.getElementById('updateTime').textContent = 'آخرین بروزرسانی: ندارد';
-                    document.getElementById('timeStatus').innerHTML = `در انتظار آغاز ساعات کاری`;
-                }
-            }
-        }
-
-        function displayError(message) {
-            document.getElementById('priceContainer').innerHTML = `
-                <div class="error">
-                    <i class="fas fa-exclamation-triangle"></i>
-                    <p>${message}</p>
-                    <button onclick="loadPrices()" style="background:#85d0cb;color:#000;border:none;padding:8px 16px;border-radius:6px;margin-top:10px;cursor:pointer;font-family:'Vazirmatn';">تلاش مجدد</button>
-                </div>`;
-        }
-
-        document.addEventListener('DOMContentLoaded', function() {
-            initializeApiCounter();
-            loadCachedPrices();
-            checkActiveTime();
-
-            setInterval(() => { if (pricePanelVisible) loadPrices(); }, 60000);
-            setInterval(initializeApiCounter, 3600000);
-            setInterval(checkActiveTime, 30000);
+        // ======================== رندر اولیه ========================
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderHomeCategories();
+            renderHomeProducts('all');
+            renderCategoryPills();
+            updateBadges();
         });
+
+        function showPage(pageId) {
+            document.getElementById('page-home').classList.add('hidden');
+            document.getElementById('page-products').classList.add('hidden');
+            document.getElementById('page-detail').classList.add('hidden');
+            document.getElementById('page-' + pageId).classList.remove('hidden');
+
+            // آپدیت رنگ لینک‌های ناوبری پایین موبایل
+            document.querySelectorAll('.bnav-item').forEach(btn => {
+                if (btn.dataset.page === pageId) {
+                    btn.classList.add('text-royal');
+                    btn.classList.remove('text-ink/60');
+                } else {
+                    btn.classList.remove('text-royal');
+                    btn.classList.add('text-ink/60');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function navigateToProducts(category) {
+            currentCategory = category;
+            document.getElementById('products-page-title').innerText = category === 'all' ? 'تمام محصولات' : category;
+            renderCategoryPills();
+            applyFilters();
+            showPage('products');
+        }
+
+        // رندر دسته‌بندی‌های صفحه اصلی
+        function renderHomeCategories() {
+            const container = document.getElementById('home-categories');
+            container.innerHTML = categories.map(cat => `
+                <button onclick="navigateToProducts('${cat.id}')" class="group shrink-0 w-28 sm:w-32 md:w-auto flex flex-col items-center gap-2.5">
+                    <div class="w-full aspect-square rounded-2xl overflow-hidden border border-gold/25 bg-cream-light p-1 group-hover:border-gold transition">
+                        <img src="${cat.img}" onerror="this.src='https://placehold.co/300x300/FBF9F4/123D32?text=${encodeURIComponent(cat.name)}'" alt="${cat.name}" class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition duration-500">
+                    </div>
+                    <span class="text-xs md:text-sm font-medium text-royal group-hover:text-gold-dark transition">${cat.name}</span>
+                </button>
+            `).join('');
+        }
+
+        // ساخت کارت محصول مشترک
+        function productCardHTML(p) {
+            const price = calcPrice(p);
+            const isFav = wishlist.includes(p.id);
+            return `
+                <div class="bg-cream-light rounded-2xl border border-gold/20 overflow-hidden flex flex-col justify-between group hover:border-gold/60 hover:shadow-lg hover:shadow-royal/5 transition duration-300">
+                    <div class="relative aspect-square overflow-hidden bg-cream cursor-pointer" onclick="openProductDetail(${p.id})">
+                        <img src="${p.images[0]}" onerror="this.src='https://placehold.co/500x500/FBF9F4/123D32?text=${p.code}'" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <button onclick="event.stopPropagation(); toggleWishlist(${p.id})" class="absolute top-2.5 left-2.5 w-8 h-8 rounded-full bg-cream-light/90 backdrop-blur-sm flex items-center justify-center text-royal hover:text-red-600 transition shadow-sm" aria-label="افزودن به علاقه‌مندی">
+                            <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-gold text-gold' : ''}"></i>
+                        </button>
+                        ${!p.inStock ? `<span class="absolute bottom-2.5 right-2.5 text-[10px] font-medium px-2 py-0.5 bg-ink/80 text-white rounded-md">ناموجود</span>` : p.isNew ? `<span class="absolute top-2.5 right-2.5 text-[10px] font-medium px-2 py-0.5 bg-royal text-cream-light rounded-md">جدید</span>` : ''}
+                    </div>
+                    <div class="p-3 md:p-4 flex flex-col flex-1 justify-between gap-2.5">
+                        <div>
+                            <div class="flex items-center justify-between text-[10px] text-ink/50 mb-1">
+                                <span>کد: ${p.code}</span>
+                                <span>${p.weight.toLocaleString('fa-IR')} گرم</span>
+                            </div>
+                            <h3 onclick="openProductDetail(${p.id})" class="text-xs md:text-sm font-bold text-royal line-clamp-1 cursor-pointer hover:text-gold-dark transition">${p.name}</h3>
+                        </div>
+                        <div class="pt-2 border-t border-gold/15 flex items-center justify-between gap-2">
+                            <div class="flex flex-col">
+                                <span class="text-xs md:text-sm font-bold text-ink">${formatPrice(price)}</span>
+                                <span class="text-[9px] text-ink/50">تومان</span>
+                            </div>
+                            <button onclick="openProductDetail(${p.id})" class="px-2.5 md:px-3.5 py-1.5 bg-royal text-cream-light text-[11px] font-medium rounded-lg hover:bg-royal-light transition shrink-0">
+                                جزئیات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHomeProducts(filter) {
+            let list = products;
+            if (filter === 'new') list = products.filter(p => p.isNew);
+            if (filter === 'bestseller') list = products.filter(p => p.isBestseller);
+            document.getElementById('home-products-grid').innerHTML = list.slice(0, 4).map(productCardHTML).join('');
+            lucide.createIcons();
+        }
+
+        function filterHomeShowcase(filter, btn) {
+            document.querySelectorAll('.showcase-tab').forEach(b => {
+                b.classList.remove('bg-royal', 'text-cream-light');
+                b.classList.add('text-ink');
+            });
+            btn.classList.add('bg-royal', 'text-cream-light');
+            btn.classList.remove('text-ink');
+            renderHomeProducts(filter);
+        }
+
+        // دسته‌بندی افقی صفحه محصولات
+        function renderCategoryPills() {
+            const container = document.getElementById('products-category-pills');
+            const allBtn = `<button onclick="navigateToProducts('all')" class="shrink-0 px-4 py-1.5 rounded-full text-xs font-medium border transition ${currentCategory === 'all' ? 'bg-royal text-cream-light border-royal' : 'bg-cream-light text-ink border-gold/25 hover:border-gold'}">همه</button>`;
+            const catBtns = categories.map(c => `
+                <button onclick="navigateToProducts('${c.id}')" class="shrink-0 px-4 py-1.5 rounded-full text-xs font-medium border transition ${currentCategory === c.id ? 'bg-royal text-cream-light border-royal' : 'bg-cream-light text-ink border-gold/25 hover:border-gold'}">${c.name}</button>
+            `).join('');
+            container.innerHTML = allBtn + catBtns;
+        }
+
+        // فیلتر و مرتب‌سازی دسکتاپ و موبایل
+        function applyFilters() {
+            const priceRange = document.querySelector('input[name="desktop-price"]:checked')?.value || 'all';
+            const inStockOnly = document.getElementById('desktop-in-stock')?.checked || false;
+            const sortBy = document.getElementById('desktop-sort')?.value || 'newest';
+            renderFilteredProducts(priceRange, inStockOnly, sortBy);
+        }
+
+        function applyMobileFilters() {
+            const priceRange = document.querySelector('input[name="mobile-price"]:checked')?.value || 'all';
+            const inStockOnly = document.getElementById('mobile-in-stock')?.checked || false;
+            const sortBy = document.getElementById('mobile-sort')?.value || 'newest';
+            renderFilteredProducts(priceRange, inStockOnly, sortBy);
+            closeFilterSheet();
+        }
+
+        function renderFilteredProducts(priceRange, inStockOnly, sortBy) {
+            let filtered = products.filter(p => currentCategory === 'all' || p.category === currentCategory);
+            if (inStockOnly) filtered = filtered.filter(p => p.inStock);
+            if (priceRange !== 'all') {
+                const [min, max] = priceRange.split('-').map(Number);
+                filtered = filtered.filter(p => {
+                    const pr = calcPrice(p);
+                    return pr >= min && pr <= max;
+                });
+            }
+            if (sortBy === 'price-asc') filtered.sort((a, b) => calcPrice(a) - calcPrice(b));
+            if (sortBy === 'price-desc') filtered.sort((a, b) => calcPrice(b) - calcPrice(a));
+            if (sortBy === 'weight-asc') filtered.sort((a, b) => a.weight - b.weight);
+
+            document.getElementById('desktop-result-count').innerText = `${filtered.length.toLocaleString('fa-IR')} محصول`;
+            const grid = document.getElementById('products-grid');
+            const empty = document.getElementById('products-empty');
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+            } else {
+                empty.classList.add('hidden');
+                grid.innerHTML = filtered.map(productCardHTML).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function resetFilters() {
+            currentCategory = 'all';
+            document.querySelector('input[name="desktop-price"][value="all"]').checked = true;
+            document.getElementById('desktop-in-stock').checked = false;
+            document.querySelector('input[name="mobile-price"][value="all"]').checked = true;
+            document.getElementById('mobile-in-stock').checked = false;
+            renderCategoryPills();
+            applyFilters();
+        }
+
+        // ======================== صفحه جزئیات محصول ========================
+        function openProductDetail(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            const price = calcPrice(p);
+            const isFav = wishlist.includes(p.id);
+
+            const content = `
+                <div class="text-xs text-ink/60 mb-4 flex items-center gap-1.5">
+                    <button onclick="showPage('home')" class="hover:text-royal">خانه</button>
+                    <span>/</span>
+                    <button onclick="navigateToProducts('${p.category}')" class="hover:text-royal">${p.category}</button>
+                    <span>/</span>
+                    <span class="text-royal font-medium">${p.name}</span>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 bg-cream-light p-4 md:p-8 rounded-3xl border border-gold/20">
+                    <!-- گالری تصاویر -->
+                    <div class="lg:col-span-6 space-y-3">
+                        <div class="zoom-container rounded-2xl overflow-hidden border border-gold/20 bg-cream aspect-square relative">
+                            <img id="detail-main-img" src="${p.images[0]}" alt="${p.name}" class="zoom-img w-full h-full object-cover transition-transform duration-500 cursor-zoom-in">
+                            <button onclick="toggleWishlist(${p.id}); openProductDetail(${p.id});" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-cream-light/90 flex items-center justify-center text-royal shadow-md">
+                                <i data-lucide="heart" class="w-5 h-5 ${isFav ? 'fill-gold text-gold' : ''}"></i>
+                            </button>
+                        </div>
+                        ${p.images.length > 1 ? `
+                        <div class="flex gap-3 overflow-x-auto no-scrollbar">
+                            ${p.images.map(img => `
+                                <img src="${img}" onclick="document.getElementById('detail-main-img').src='${img}'" class="w-20 h-20 rounded-xl object-cover border border-gold/30 cursor-pointer hover:border-royal transition">
+                            `).join('')}
+                        </div>` : ''}
+                    </div>
+
+                    <!-- مشخصات و دکمه خرید -->
+                    <div class="lg:col-span-6 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs px-3 py-1 bg-gold/15 text-gold-dark rounded-full font-medium">کد محصول: ${p.code}</span>
+                                <span class="text-xs font-medium ${p.inStock ? 'text-emerald-700' : 'text-red-600'}">${p.inStock ? '● موجود در گالری' : '● ناموجود (قابل سفارش)'}</span>
+                            </div>
+                            <h1 class="text-2xl md:text-3xl font-bold text-royal">${p.name}</h1>
+                            <p class="text-sm text-ink/80 leading-relaxed">${p.desc}</p>
+
+                            <!-- جدول مشخصات فنی -->
+                            <div class="grid grid-cols-2 gap-3 pt-2">
+                                <div class="bg-cream p-3.5 rounded-xl border border-gold/15">
+                                    <span class="text-[11px] text-ink/60 block">وزن تقریبی</span>
+                                    <strong class="text-sm text-royal mt-0.5 block">${p.weight.toLocaleString('fa-IR')} گرم</strong>
+                                </div>
+                                <div class="bg-cream p-3.5 rounded-xl border border-gold/15">
+                                    <span class="text-[11px] text-ink/60 block">عیار استاندارد</span>
+                                    <strong class="text-sm text-royal mt-0.5 block">${p.karat}</strong>
+                                </div>
+                                <div class="bg-cream p-3.5 rounded-xl border border-gold/15">
+                                    <span class="text-[11px] text-ink/60 block">اجرت ساخت</span>
+                                    <strong class="text-sm text-royal mt-0.5 block">${p.wagePercent.toLocaleString('fa-IR')}٪</strong>
+                                </div>
+                                <div class="bg-cream p-3.5 rounded-xl border border-gold/15">
+                                    <span class="text-[11px] text-ink/60 block">بسته‌بندی</span>
+                                    <strong class="text-sm text-royal mt-0.5 block">جعبه هدیه اختصاصی</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-gold/20 pt-5 space-y-4">
+                            <div class="flex items-end justify-between">
+                                <span class="text-sm text-ink/70">قیمت نهایی (بر اساس نرخ لحظه‌ای):</span>
+                                <div class="text-left">
+                                    <strong class="text-2xl font-bold text-royal">${formatPrice(price)}</strong>
+                                    <span class="text-xs text-ink/60 mr-1">تومان</span>
+                                </div>
+                            </div>
+                            <div class="hidden md:flex gap-3">
+                                <button onclick="addToCart(${p.id})" class="flex-1 py-4 bg-royal text-cream-light font-semibold rounded-xl hover:bg-royal-light transition flex items-center justify-center gap-2">
+                                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                                    <span>افزودن به سبد خرید</span>
+                                </button>
+                                <a href="https://wa.me/989120000000?text=${encodeURIComponent('سلام، درباره محصول ' + p.name + ' (کد ' + p.code + ') سوال دارم.')}" target="_blank" class="px-6 py-4 border border-gold text-royal font-semibold rounded-xl hover:bg-gold/10 transition flex items-center justify-center gap-2">
+                                    <i data-lucide="message-circle" class="w-5 h-5 text-gold-dark"></i>
+                                    <span>مشاوره</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نوار خرید ثابت در پایین صفحه موبایل -->
+                <div class="md:hidden fixed bottom-[60px] left-0 right-0 bg-cream-light border-t border-gold/30 p-3 px-4 flex items-center gap-3 z-30 shadow-lg">
+                    <button onclick="addToCart(${p.id})" class="flex-1 py-3 bg-royal text-cream-light text-sm font-semibold rounded-xl flex items-center justify-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span>درخواست خرید</span>
+                    </button>
+                    <a href="https://wa.me/989120000000?text=${encodeURIComponent('سلام، درباره محصول ' + p.name + ' (کد ' + p.code + ') سوال دارم.')}" target="_blank" class="py-3 px-4 border border-gold text-royal text-sm font-medium rounded-xl flex items-center justify-center">
+                        <i data-lucide="message-circle" class="w-5 h-5 text-gold-dark"></i>
+                    </a>
+                </div>
+            `;
+            document.getElementById('detail-content').innerHTML = content;
+            showPage('detail');
+        }
+
+        // ======================== سبد خرید و علاقه‌مندی‌ها ========================
+        function addToCart(id) {
+            if (!cart.includes(id)) {
+                cart.push(id);
+                localStorage.setItem('tg_cart', JSON.stringify(cart));
+                updateBadges();
+                showToast('به سبد خرید اضافه شد');
+            } else {
+                openCartDrawer();
+            }
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item !== id);
+            localStorage.setItem('tg_cart', JSON.stringify(cart));
+            updateBadges();
+            renderCartItems();
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center py-16 text-ink/60 text-sm">سبد خرید شما در حال حاضر خالی است.</div>`;
+                document.getElementById('cart-total-price').innerText = '۰ تومان';
+                return;
+            }
+            let total = 0;
+            container.innerHTML = cart.map(id => {
+                const p = products.find(x => x.id === id);
+                if (!p) return '';
+                const pr = calcPrice(p);
+                total += pr;
+                return `
+                    <div class="flex items-center gap-3 bg-cream p-3 rounded-xl border border-gold/20">
+                        <img src="${p.images[0]}" class="w-16 h-16 rounded-lg object-cover">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-xs font-bold text-royal truncate">${p.name}</h4>
+                            <p class="text-[11px] text-ink/60 mt-0.5">${p.weight.toLocaleString('fa-IR')} گرم | کد: ${p.code}</p>
+                            <p class="text-xs font-bold text-ink mt-1">${formatPrice(pr)} تومان</p>
+                        </div>
+                        <button onclick="removeFromCart(${p.id})" class="p-1.5 text-ink/50 hover:text-red-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('cart-total-price').innerText = `${formatPrice(total)} تومان`;
+            lucide.createIcons();
+        }
+
+        function checkoutOrder() {
+            if (cart.length === 0) return;
+            const names = cart.map(id => {
+                const p = products.find(x => x.id === id);
+                return `${p.name} (${p.code})`;
+            }).join('، ');
+            const text = `سلام، درخواست ثبت سفارش از گالری طلای قصه دارم:\n${names}`;
+            window.open(`https://wa.me/989120000000?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function toggleWishlist(id) {
+            if (wishlist.includes(id)) {
+                wishlist = wishlist.filter(item => item !== id);
+                showToast('از لیست علاقه‌مندی‌ها حذف شد');
+            } else {
+                wishlist.push(id);
+                showToast('به لیست علاقه‌مندی‌ها اضافه شد');
+            }
+            localStorage.setItem('tg_wishlist', JSON.stringify(wishlist));
+            updateBadges();
+            renderHomeProducts('all');
+            if (!document.getElementById('page-products').classList.contains('hidden')) applyFilters();
+        }
+
+        function renderWishlistItems() {
+            const container = document.getElementById('wishlist-items');
+            if (wishlist.length === 0) {
+                container.innerHTML = `<div class="text-center py-16 text-ink/60 text-sm">لیست علاقه‌مندی‌های شما خالی است.</div>`;
+                return;
+            }
+            container.innerHTML = wishlist.map(id => {
+                const p = products.find(x => x.id === id);
+                if (!p) return '';
+                return `
+                    <div class="flex items-center gap-3 bg-cream p-3 rounded-xl border border-gold/20">
+                        <img src="${p.images[0]}" onclick="closeWishlistDrawer(); openProductDetail(${p.id})" class="w-16 h-16 rounded-lg object-cover cursor-pointer">
+                        <div class="flex-1 min-w-0">
+                            <h4 onclick="closeWishlistDrawer(); openProductDetail(${p.id})" class="text-xs font-bold text-royal truncate cursor-pointer">${p.name}</h4>
+                            <p class="text-xs font-bold text-ink mt-1">${formatPrice(calcPrice(p))} تومان</p>
+                        </div>
+                        <button onclick="addToCart(${p.id})" class="px-2.5 py-1.5 bg-royal text-cream-light text-[11px] rounded-lg">خرید</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateBadges() {
+            const cCount = cart.length;
+            const wCount = wishlist.length;
+            ['header-cart-count', 'mobile-cart-badge'].forEach(id => {
+                const el = document.getElementById(id);
+                el.innerText = cCount;
+                el.classList.toggle('hidden', cCount === 0);
+            });
+            ['header-wishlist-count', 'mobile-wishlist-badge'].forEach(id => {
+                const el = document.getElementById(id);
+                el.innerText = wCount;
+                el.classList.toggle('hidden', wCount === 0);
+            });
+        }
+
+        // ======================== جستجوی سریع ========================
+        function handleQuickSearch(query) {
+            const res = document.getElementById('search-results');
+            if (!query.trim()) {
+                res.innerHTML = `<p class="text-xs text-center text-ink/60 py-6">برای شروع، نام یا کد اثر مورد نظر را تایپ کنید.</p>`;
+                return;
+            }
+            const matches = products.filter(p => p.name.includes(query) || p.code.toLowerCase().includes(query.toLowerCase()) || p.category.includes(query));
+            if (matches.length === 0) {
+                res.innerHTML = `<p class="text-xs text-center text-ink/60 py-6">نتیجه‌ای یافت نشد.</p>`;
+                return;
+            }
+            res.innerHTML = matches.map(p => `
+                <div onclick="closeSearchModal(); openProductDetail(${p.id})" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-cream cursor-pointer transition">
+                    <img src="${p.images[0]}" class="w-12 h-12 rounded-lg object-cover">
+                    <div class="flex-1">
+                        <h4 class="text-xs font-bold text-royal">${p.name}</h4>
+                        <p class="text-[11px] text-ink/60">کد: ${p.code} | ${p.weight} گرم</p>
+                    </div>
+                    <span class="text-xs font-bold text-ink">${formatPrice(calcPrice(p))} ت</span>
+                </div>
+            `).join('');
+        }
+
+        // ======================== کنترل مودال‌ها و کشوها ========================
+        function openMobileMenu() { document.getElementById('mobile-menu-overlay').classList.remove('hidden'); }
+        function closeMobileMenu() { document.getElementById('mobile-menu-overlay').classList.add('hidden'); }
+        function openFilterSheet() { document.getElementById('filter-sheet-overlay').classList.remove('hidden'); }
+        function closeFilterSheet() { document.getElementById('filter-sheet-overlay').classList.add('hidden'); }
+        function openSearchModal() {
+            document.getElementById('search-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('quick-search-input').focus(), 100);
+        }
+        function closeSearchModal() { document.getElementById('search-modal').classList.add('hidden'); }
+        function openCartDrawer() { renderCartItems(); document.getElementById('cart-drawer').classList.remove('hidden'); }
+        function closeCartDrawer() { document.getElementById('cart-drawer').classList.add('hidden'); }
+        function openWishlistDrawer() { renderWishlistItems(); document.getElementById('wishlist-drawer').classList.remove('hidden'); }
+        function closeWishlistDrawer() { document.getElementById('wishlist-drawer').classList.add('hidden'); }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2500);
+        }
     </script>
 </body>
 </html>
