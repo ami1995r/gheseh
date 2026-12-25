@@ -808,6 +808,27 @@
             const desiredAmount = parsePersianNumber(document.getElementById('trade-amount').value);
             const desiredWeight = parseFloat(document.getElementById('trade-weight').value) || 0;
 
+            let weight = 0;
+            let totalWithProfit = 0;
+
+            if (pricePerGram <= 0) {
+                document.getElementById('trade-res-weight').innerText = "۰٫۰۰۰";
+                document.getElementById('trade-res-total').innerHTML = '۰ <span class="text-xs font-normal text-cream/60">تومان</span>';
+                return;
+            }
+
+            if (desiredAmount > 0) {
+                weight = desiredAmount / pricePerGram;
+                totalWithProfit = desiredAmount * (1 + profitPercent / 100);
+            } else if (desiredWeight > 0) {
+                weight = desiredWeight;
+                totalWithProfit = weight * pricePerGram * (1 + profitPercent / 100);
+            }
+
+            document.getElementById('trade-res-weight').innerText = toPersianDigits(weight.toFixed(3).replace('.', '٫'));
+            document.getElementById('trade-res-total').innerHTML = `${formatPrice(Math.round(totalWithProfit))} <span class="text-xs font-normal text-cream/60">تومان</span>`;
+        }
+
         // دریافت خودکار قیمت طلا و انواع سکه از API (با پشتیبانی از CORS Proxy)
         async function fetchLiveGoldPrices() {
             const setStatus = (text) => {
